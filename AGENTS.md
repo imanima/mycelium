@@ -1,17 +1,20 @@
 # Instructions for Claude and other coding agents
 
-Read `docs/market-map-architecture.md` before changing anything. It is the design; section 10 says what is
-built and what is next. Build the next unbuilt step in that table, and nothing beyond it, unless asked.
-`docs/market-knowledge-graph.md` (the full market graph and overlaps) and `docs/internal-knowledge-graph.md`
-(a company's own data) are designs. Neither is built, and their open questions need the owner's answer first.
+Read `docs/market-map-architecture.md` before changing anything. It is the design for part 1, the market map;
+section 10 says what is built and what is next. Build the next unbuilt step in that table, and nothing beyond
+it, unless asked.
+
+Parts 2 and 3 are designs only: `docs/market-knowledge-graph.md` (all companies in one graph, with overlaps)
+and `docs/internal-knowledge-graph.md` (a company's own data). Their open questions need the owner's answer
+before any of it is built. The README has the one roadmap, steps 1 to 15.
 
 ## What this is
 
-A market map of context engineering for AI agents, built by agents, checked by code and approved by a person.
-The map is itself a small context layer: other agents will read it through fixed questions whose answers
-carry their sources. Five companies, public pages only, one local SQLite file (`marketmap.db`). The code is
-in `mycelium/marketmap/`.
-The rest of the repo is earlier work; leave it alone unless asked.
+A knowledge graph of the market for context engineering for AI agents, built by agents, checked by code and
+approved by a person. It is itself a small context layer: other agents will read it through fixed questions
+whose answers carry their sources. Today: five companies, public pages only, one local SQLite file
+(`marketmap.db`). The code is in `mycelium/marketmap/`. The rest of the repo is earlier work; leave it alone
+unless asked.
 
 ## Commands
 
