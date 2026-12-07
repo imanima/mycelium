@@ -57,3 +57,13 @@ def test_budget_stops_the_run(con):
     g.query("SELECT COUNT(*) FROM s_accounts")
     with pytest.raises(guard.BudgetExceeded):
         g.query("SELECT COUNT(*) FROM s_purchases")
+
+
+def test_company_ontology_is_sourced_and_competitors_excluded():
+    from mycelium import company
+    atlan, market = company.load_company("atlan"), company.load_market()
+    assert company.unsourced(atlan) == []
+    ranked = company.match(atlan, market)
+    proposed = [r["candidate"] for r in ranked if r["score"] is not None]
+    assert "Collibra" not in proposed and "Salesforce" not in proposed
+    assert ranked[0]["score"] == max(r["score"] for r in ranked if r["score"] is not None)
