@@ -6,7 +6,7 @@
               floor: the unmatched facts are listed for the reviewer, who decides which are right.
 
 Two facts match when they have the same class and either share a quote or share most of the words in
-their names. That is a rough matcher. The Mapper replaces the name half of it with shared terms.
+their names. That is a rough matcher: two wordings for the same thing do not match.
 """
 from __future__ import annotations
 

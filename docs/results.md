@@ -36,9 +36,9 @@ wrong. Nobody has reviewed these 184 yet.
    passes. It proves the word appears, not that the fact is true. Fix: require a quote long enough to
    carry the claim.
 2. **Repeats.** The same fact from several pages is stored several times (the footer line with the
-   company's legal name came back from five pages). Fix: merge repeats before scoring; that is the
-   Mapper's job, which is not built.
-3. **Needs are under-found.** Fix: a prompt change, which is what the Improver is for; not built.
+   company's legal name came back from five pages). Fix: merge repeats in code before scoring.
+   Not built.
+3. **Needs are under-found.** Fix: a prompt change, scored before and after. Not done yet.
 
 **Not yet done.** A run through the API with a key, which gives measured cost. A person reviewing the
 184 new facts. The other four companies.

@@ -39,8 +39,9 @@ python -m mycelium.marketmap.run extract Zep     # run and score the Extractor; 
 7. Prompts live in the `prompts` table with a version. Change a prompt by adding a version, never by editing one
    that has been run, and score the new version with the evals before it is approved.
 8. A new agent ships with its eval in the same change.
-9. Use the model sizes in `model.py` (small for Scout and Extractor, medium for Mapper and Profiler, large for
-   the Improver). Use the official `anthropic` SDK and structured output (`output_config.format`).
+9. Three agents only: Extractor, Analyst, Skeptic (see `docs/architecture.md`). Do not add an agent unless an
+   eval shows code is not enough. Use the model sizes in `model.py`, the official `anthropic` SDK and structured
+   output (`output_config.format`).
 
 ## Safety
 

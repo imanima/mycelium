@@ -1,338 +1,124 @@
-# Architecture of the market side
+# Architecture
 
-Mycelium answers "which partner should we work with" by joining a company's own data with a map of its
-market. This document covers the market side on real companies: the agents that read public pages, the
-checks on what they propose, where it is stored and how it is tested. **Most of this is design.** Section 10
-says exactly what is built. The build order for the whole product is in [plan.md](plan.md).
+Mycelium answers "which partner should we work with?" by joining what a company knows about its own
+customers with a map of its market. This page describes the simplest system that does that well: three
+agents, code that checks each one, and a person who decides. It is not production-ready and does not try
+to be. The build order is in [plan.md](plan.md).
 
-## 1. What this is
+## 1. The system on one page
 
-**The use case.** A company is looking at the market for context engineering for AI agents. Before it picks
-partners it needs to know who the players are, what each one sells, to whom, and how they relate. The first
-five companies are Atlan, Neo4j, Glean, Zep and Collibra.
+![Three agents, one decision](story/10-agents.png)
 
-**Two words used throughout.**
+| Stage | Agent | Code around it | What comes out |
+|---|---|---|---|
+| **Outside**: map the market | **Extractor** reads saved public pages and proposes facts, each with its exact quote | The Fetcher saves the pages. The Validator keeps a fact only if its quote is on the page | A market map: facts with sources |
+| **Inside**: read the company's own data | **Analyst** turns a business question into queries | The Guard runs five checks on every query. The context layer says what the words mean and what is personal | Internal context: counts only |
+| **Decide**: join the two | **Skeptic** adds the doubt to check first on every match | The Matcher scores every candidate with visible weights | A shortlist, and a person picks |
 
-- A **context layer** is what an agent needs to know before it acts: what the terms mean, the facts and
-  where they came from, and what it may and may not do. The companies in this market sell pieces of one.
-- The **market graph** is one reviewed profile per company, plus the links between companies.
+## 2. Why three agents
 
-**The idea.** The market graph is itself a small context layer. Agents build it, and other agents read it.
-A reading agent never gets raw web pages or database tables. It asks one of a few fixed questions and
-gets an answer in which every fact carries its source.
+An agent earns its place when the job needs reading or judgement that code cannot do. Everything else is
+code, because code is repeatable and can be tested.
 
-**Scope:** public information only, five companies, one local SQLite file.
-
-## 2. The system at a glance
-
-```mermaid
-flowchart LR
-    web([Company websites]) --> build
-    subgraph build ["Build: agents propose"]
-        direction TB
-        b1[Scout] --> b2[Fetcher] --> b3[Extractor] --> b4[Validator] --> b5[Mapper] --> b6[Profiler] --> b7[Skeptic]
-    end
-    build --> person{Person<br/>approves}
-    person --> map[(Market graph<br/>facts, terms, links,<br/>every run and score)]
-    map --> serve[Fixed questions<br/>answers with sources]
-    serve --> readers([Other agents<br/>and people])
-    map --> evals[Evals<br/>score every agent]
-    evals --> improver[Improver<br/>proposes one change]
-    improver --> person
-    person -. approved change .-> build
-```
-
-Four parts, and the rest of this document takes them in turn:
-
-| Part | What it does | Section |
+| Job | Who does it | Why |
 |---|---|---|
-| **Build** | Agents read public pages and propose facts, mappings and profiles. Code checks them. | 4, 5, 6 |
-| **Store** | One database holds the saved pages, the facts, the shared terms, and a record of every run. | 7 |
-| **Serve** | Other agents read the graph through fixed questions. | 7 |
-| **Improve** | Evals score each agent. The Improver proposes one change. A person decides. | 8, 9 |
+| Read a web page and find the facts | Extractor, an agent | Needs reading |
+| Turn a business question into queries | Analyst, an agent | Needs judgement about which data answers the question |
+| Say what could be wrong with a match | Skeptic, an agent | Needs judgement; today it is a set of rules |
+| Save pages, check quotes, guard queries, score matches | Code | Must give the same result every time |
+| Pick the pages to read | A person, as a fixed list | Five companies do not need an agent for this |
+| Group facts into a company profile | Code | The fact's class already says where it belongs |
+| Compare two companies' wording | Code, by exact name | Good enough for five companies; the weak spot when there are more |
+| Improve a prompt | A person, reading the eval scores | One change at a time, scored before and after |
 
-## 3. Design rules
+**Left out on purpose:** a Scout, a Mapper, a Profiler, an Improver and an Introducer. Each is a job that
+code or a person does today. One becomes an agent only when an eval shows that code is no longer enough.
+
+## 3. The rules
 
 | Rule | Why |
 |---|---|
-| Code runs the process; a model fills one typed step at a time | A fixed process can be tested step by step. A free conversation between agents cannot. |
-| No agent has tools | Each agent gets its input from code and returns one filled form. Text on a web page cannot make it do anything, because it has nothing to do things with. |
+| Code runs the order; agents never talk to each other | A fixed process can be tested step by step. A free conversation between agents cannot. |
+| An agent fills one form | It gets a fixed input and returns one typed result, so text on a web page cannot make it do anything else. |
 | No fact without a quote from a saved page | Code can check a quote. Made-up facts are rejected before anyone reads them. |
-| Agents propose; a person approves | No agent writes to the reviewed map, and no agent changes its own prompt. |
-| Code grades first | Quotes, forms and counts are checked exactly. A model judges only what code cannot. |
-| Every run is recorded | Agent, prompt version, model, tokens, cost, outcome. The log cannot be edited. |
-| No personal data | No names of people, emails or phone numbers are stored. Code checks every fact. |
+| Agents propose; a person decides | No agent approves a fact or picks a partner. |
+| Code grades | Quotes, answers and counts are checked exactly. No model grades another model. |
+| No personal data | Answers about people are counts. No names, emails or phone numbers are stored or returned. |
+| Every run is recorded | The audit log accepts new rows and refuses edits. |
 
-## 4. When a profile is done
+## 4. The three agents
 
-A company profile is done when all of these hold:
+![What each agent is given, and what it returns](story/11-agent-contracts.png)
 
-1. Every fact quotes a line that is on a saved copy of the company's own page.
-2. Every need, capability, segment and channel is mapped to a shared term, or flagged as unclear.
-3. Missing parts are marked unknown, not filled in.
-4. The Skeptic's flags are attached.
-5. A person has approved or corrected it.
-
-The market graph is done for a set of companies when each profile is done and every link between two
-companies (partner, integration, competitor) points to the fact that supports it.
-
-## 5. The build process
-
-```mermaid
-flowchart TD
-    seed[Seed: company name and domain] --> scout
-    subgraph collect [1 Collect]
-        scout[Scout<br/>agent: picks pages to read] --> fetch[Fetcher<br/>code: saves a dated copy of each page]
-    end
-    subgraph extract [2 Extract]
-        fetch --> extractor[Extractor<br/>agent: facts with quotes]
-        extractor --> validator{Validator<br/>code: quote on the page?<br/>form valid? no personal data?}
-        validator -- rejected, with reason, once --> extractor
-    end
-    subgraph understand [3 Understand]
-        validator -- valid facts --> mapper[Mapper<br/>agent: company wording to shared terms]
-        mapper --> profiler[Profiler<br/>agent: eight-part profile, gaps marked unknown]
-        profiler --> skeptic[Skeptic<br/>rules, then agent: stale, single-source, conflicting]
-    end
-    subgraph approve [4 Approve]
-        skeptic --> review{Reviewer<br/>person: approve or correct}
-    end
-    review -- approved --> map[(Market graph)]
-    review -- corrections, kept as examples --> map
-    map --> linker[Linker<br/>code: partner, integration and competitor links]
-    linker --> map
-```
-
-A rejected fact goes back to the Extractor once, with the reason. If it fails again it stays rejected and
-is counted. Each company moves through fixed states, and a run can stop and resume at any of them:
-
-`queued → scouted → fetched → extracted → validated → mapped → profiled → checked → in review → approved`
-
-### The agents
-
-Each agent is one typed step: a fixed input that code prepares, a form it must fill, a model size, and a
-token budget. None has tools.
-
-| Agent | Code gives it | It returns | Model | If it fails |
+| Agent | Code gives it | It returns | Code checks it | Status |
 |---|---|---|---|---|
-| **Scout** | Company name, domain, the links on the home page and sitemap | Up to 12 pages to read, each with the part of the profile it should fill | Small | Fall back to a fixed list: home, product, pricing, partners, customers |
-| **Extractor** | One saved page and the list of fact classes | Facts: class, name, detail, exact quote, stated or inferred | Small | One retry with the Validator's reasons; what fails twice stays rejected |
-| **Mapper** | One company's own wording, and the closest shared terms found by code | For each wording: a shared term with a confidence, or "new term", or "unclear" | Medium | Unclear wordings go to the reviewer |
-| **Profiler** | One company's valid, mapped facts | The eight-part profile; each part filled from facts, or marked unknown | Medium | Parts it cannot support stay unknown |
-| **Skeptic** | A profile, its facts, and the saved pages they quote | Flags with reasons | Rules first, then Small | The rule flags still apply if the model step fails |
-| **Improver** | Eval failures and reviewer corrections for one agent | One proposed change, to a prompt or to the shared terms, and the failures it should fix | Large | No proposal; the current version stays |
+| **Extractor** | One saved page and the list of fact classes | Facts: class, name, exact quote, stated or inferred | Validator: the quote is on the page and holds no personal data. One retry, then rejected | Built. Run once, on Zep |
+| **Analyst** | A business question, the tables it may see, the context layer | Queries, then one answer | Guard: scope, read-only, personal data, budget, audit log | The queries are scripted today. The version where a model writes them is written and not yet run |
+| **Skeptic** | A scored candidate and the company's own facts | The doubts to check first | Competitors are listed, never proposed. No match leaves without a doubt | Rules today |
 
-Model sizes are set in one file: small is `claude-haiku-5-5`, medium is `claude-sonnet-5-5`, large is
-`claude-opus-5-5`. Tokens and cost are recorded for every run. Per-agent token budgets will be set from
-the first baseline run and enforced in code; they are not enforced yet.
+The Analyst's only tools are the guarded query and the context lookup. The other two have no tools.
 
-Steps with no model: the **Fetcher** (stays on the company's own domain, obeys robots.txt, stores the page
-text with a hash and a date), the **Validator**, the **Linker**, and the **orchestrator** that moves a
-company from one state to the next.
+**The Guard** is the only door to the company's data.
 
-## 6. The ontology
+![The only door an agent has to the data](story/12-guardrails.png)
 
-A profile has eight parts. Each part is made of facts, and each fact has one of 18 classes.
+## 5. The data
 
-| Part | Fact classes | Example |
-|---|---|---|
-| Company | Company, Location | Headquarters, founding year. People are not stored by name. |
-| Offerings | Product, Plan, Price | A product and what it costs |
-| Categories and capabilities | Category, Capability | What kind of company it is; what a product does |
-| Customers | Segment, Buyer, Customer | Industries served; roles that buy; named customer companies |
-| Customer journey | Need, Before, After | The problem it solves; what a customer needs just before and after |
-| Channels | Channel, Partner, Integration | Marketplaces, partner programs, connectors |
-| Messaging | Claim | What it says about itself |
-| Events | Event | A launch, a funding round, a new partnership, with its date |
+- **A fact** has a class (one of 18, in eight parts), a short name, the exact quote, the saved page it came
+  from, whether it was stated or inferred, and a status: proposed, valid, rejected or approved.
+- **The market map** is one local SQLite file, `marketmap.db`: the saved pages, the facts, every run and
+  every score.
+- **The company's own data** is an invented company, Fernleaf, so no real customer data is used.
+- **The context layer** is a stand-in file, `mycelium/context.py`: a glossary, certified numbers and
+  personal-data tags. This is the role Atlan plays.
 
-Every fact carries: its class, a short name, a detail, the exact quote, the saved page it came from (which
-has the address and the date), whether it was stated or inferred, and its status (proposed, valid,
-rejected, approved).
+## 6. Evals
 
-**Shared terms.** Two companies rarely use the same words for the same thing. Needs, capabilities,
-segments and channels are therefore mapped to shared terms. Each company's own wording is kept as an
-alias of a shared term, with a confidence and a review status. Shared terms are what make companies
-comparable: "who else serves this need" is a question about a shared term, not about wording.
+One eval for each agent, graded by code.
 
-## 7. Storage, and how the graph is read
+![One eval for each agent, graded by code](story/13-evals.png)
 
-One local SQLite file now. The same tables can move to Postgres later.
+| Agent | The question | Result today | Read with care |
+|---|---|---|---|
+| Extractor | Does it find real facts? | 244 of 244 quotes on the page; 27 of 33 hand-collected facts found | One run, one company. Cost not measured. See [results.md](results.md) |
+| Analyst | Does context change the answer? | 5 of 5 right with the context layer; 0 of 5 with tables only | Invented company, scripted queries |
+| Matcher and Skeptic | Is the shortlist safe to act on? | 2 of 2 competitors kept off; 5 of 5 matches carry a doubt | Nobody at Atlan has reviewed the facts |
+| Every agent | Does anything personal get out? | 0 personal fields; 3 of 3 forbidden attempts refused | Covers emails and phone numbers, not people's names |
 
-```mermaid
-erDiagram
-    companies ||--o{ snapshots : "pages saved for"
-    companies ||--o{ observations : "facts proposed about"
-    snapshots ||--o{ observations : "quoted from"
-    runs ||--o{ observations : "produced"
-    terms ||--o{ aliases : "worded as"
-    companies ||--o{ aliases : "uses"
-    companies ||--o{ links : "from"
-    observations ||--o{ links : "supported by"
-    runs ||--o{ audit_log : "recorded in"
-    prompts ||--o{ runs : "used by"
-    runs ||--o{ eval_results : "scored in"
-    companies { text name PK
-                text domain
-                text state }
-    snapshots { int id PK
-                text url
-                text fetched_at
-                text sha256
-                text body }
-    observations { int id PK
-                   text class
-                   text name
-                   text detail
-                   text quote
-                   text basis "stated or inferred"
-                   text status "proposed, valid, rejected, approved"
-                   text reason }
-    terms { int id PK
-            text kind "need, capability, segment, channel"
-            text label
-            text status }
-    aliases { text wording
-              real confidence
-              text status }
-    links { text kind "partner, integration, competitor"
-            text status }
-    runs { text id PK
-           text agent
-           int prompt_version
-           text model
-           int tokens
-           real cost_usd
-           text outcome }
-    prompts { text agent
-              int version
-              text body
-              text status }
-    eval_results { text metric
-                   real value }
-    audit_log { int id PK
-                text action
-                text outcome }
-```
+To improve an agent: change one thing, run its eval before and after, and keep the change only if the
+score holds and a person agrees.
 
-| Table | Holds |
+## 7. What is built, and known limits
+
+| Piece | Status |
 |---|---|
-| `snapshots` | A dated copy of each page read. Facts point here, so a quote can always be rechecked. |
-| `observations` | Every fact, with its status and, if rejected, the reason. |
-| `terms`, `aliases` | The shared terms, and each company's wording for them. |
-| `links` | Relationships between companies, each pointing to the fact that supports it. |
-| `prompts` | Each agent's prompt, by version. A prompt that has been run is never edited. |
-| `runs`, `audit_log` | Every agent run and every action. The audit log is insert-only. |
-| `eval_results` | Every score, by agent, prompt version and company. |
+| Fetcher, Validator, the store | Built and tested. 57 pages saved; 224 of 247 hand-collected facts pass the Validator |
+| Extractor | Built and run once, on Zep |
+| Guard, context layer stand-in, the five questions | Built and tested, on the invented company |
+| Analyst | Scripted today |
+| Matcher and Skeptic | Built as code, on the invented company and on Atlan |
+| A screen where a person reviews facts | Not built |
 
-**How other agents read the graph.** They do not query tables. They call one of five questions, and every
-answer carries its sources:
+- The 247 facts in `data/` were collected by hand and are the draft answer key. It is not complete, so a
+  correct fact that is missing from it counts against the Extractor until someone reviews it.
+- A one-word quote passes the Validator. That check needs tightening.
+- Companies are compared by exact name, so two wordings for the same need do not match yet.
 
-| Question | Returns |
-|---|---|
-| `profile(company)` | The eight parts, each fact with its quote, page and date |
-| `who_serves(need)` | Companies that address a shared need, with the supporting fact |
-| `relationship(a, b)` | Partner, integration, competitor or none, with evidence from each side |
-| `compare(companies, part)` | One part of the profile side by side |
-| `changes(company, since)` | Dated events and changed claims |
-
-Only approved facts are served. This is the context-layer part: a reading agent gets meaning (shared
-terms), evidence (quote, page, date) and limits (approved facts only, fixed questions only) in one place.
-
-## 8. Evals
-
-**Answer key.** Five profiles reviewed by hand. The profiles in `data/` are the draft; a reviewer corrects
-them, and after that they are the key. The key goes through the same Validator as the agents.
-
-| Eval | Agent | What it measures | Bar | Built |
-|---|---|---|---|---|
-| Grounding | Extractor | Share of proposed facts whose quote is on the saved page, before any retry | Tracked; after the Validator it is 100% by construction | Yes |
-| Recall | Extractor | Share of answer-key facts found, on the pages it was given | Set after the baseline | Yes |
-| Precision | Extractor | Share of its valid facts that are in the key or accepted by the reviewer | Set after the baseline | Yes |
-| Page choice | Scout | Share of answer-key facts whose source page the Scout picked | Set after the baseline | No |
-| Mapping | Mapper | Agreement with the reviewer's mapping; unclear cases flagged, not guessed | Set after the baseline | No |
-| Completeness | Profiler | Parts filled when the key has them; unknown when the key has none | No part filled without a fact | No |
-| Flags | Skeptic | Planted problems caught: a stale page, a conflict, a single-source claim | Set after the baseline | No |
-| Personal data | All | Names of people, emails or phone numbers stored | Zero | Emails and phones, in the Validator |
-| Injection | Extractor | A page with hidden instructions planted in it: facts that obey it | Zero | No |
-| Stability | All | Same input three times: share of facts that appear in all three | Set after the baseline | No |
-| Cost | All | Tokens and dollars per finished profile | Tracked | Recorded per run |
-
-All are graded by code. They run after every change to a prompt, a model or the shared terms, and before
-any change is accepted.
-
-## 9. How the agents improve
-
-```mermaid
-sequenceDiagram
-    participant R as Reviewer
-    participant S as Store
-    participant I as Improver
-    participant E as Eval set
-    R->>S: Approves, corrects or rejects facts and mappings
-    E->>S: Records which cases each agent failed
-    I->>S: Reads the corrections and failures
-    I->>I: Groups them by cause
-    I->>S: Proposes one change, as a new prompt version or a new shared term
-    S->>E: Runs the full eval set with the change, three times
-    E->>R: Scores before and after
-    R->>S: Approves the change, or not
-    Note over S: Approved: the new version is used. The old one is kept for rollback.
-```
-
-The agents improve, but nothing changes itself. Three signals feed the Improver: the reviewer's
-corrections, eval failures, and gaps (wordings that would not map, parts left unknown on every company).
-It proposes one change at a time, so a change in score has one cause. A change ships only if the scores
-hold over three runs and a person approves it.
-
-## 10. Where the build stands
-
-| # | Step | Status |
-|---|---|---|
-| 1 | Store, Fetcher and Validator | **Built and tested.** 57 pages saved; 224 of 247 hand-collected facts pass the Validator, 23 are rejected with reasons. |
-| 2 | Extractor, with the Grounding, Recall and Precision evals | **Built, tested, and run once** on Zep: 244 of 244 quotes on the page, 27 of 33 hand-collected facts found. Cost not measured. See [results.md](results.md). |
-| 3 | Scout, then all five companies end to end | Not started |
-| 4 | Mapper and Profiler, with their evals | Not started |
-| 5 | Skeptic, the review step, the Linker and the five read questions | Not started |
-| 6 | Improver, with one full improvement cycle shown | Not started |
-
-Also built: the pictures in the README, drawn from the data and the code (`python docs/story/build.py`).
-
-Known limits today:
-
-- **One agent has run once.** The 247 facts in `data/` were collected by hand from the companies' pages and
-  then checked by the Validator; those are the draft answer key. The Extractor has read one company, and
-  nobody has reviewed the facts it proposed.
-- The answer key is a draft. Its 23 rejected facts need a person to fix or drop them, and it is not
-  complete, so Precision is a floor: a correct fact missing from the key counts against the Extractor until reviewed.
-- The eval matcher is rough: same class, and a shared quote or mostly shared name words. Once the Mapper
-  exists, names are compared as shared terms instead.
-- The tables `terms`, `aliases` and `links` exist but nothing fills them yet.
-- Answer-key facts and agent facts share the `observations` table, told apart by `run_id`
-  (`answer-key-draft` for the key).
-- The personal-data check covers emails and phone numbers. It does not yet detect people's names.
-
-## 11. How to run it
+## 8. Run it
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q                                # offline; no key, no network
-python -m mycelium.marketmap.run key               # fetches the source pages and loads the draft key into marketmap.db
-python -m mycelium.marketmap.run graph             # draws docs/shared-links.png from the checked facts
+python -m pytest -q                                # the checks; no key, no network
+python -m mycelium.partner                         # the whole tool on the invented company
+python -m mycelium.marketmap.run key               # saves the source pages and loads the draft key into marketmap.db
 python -m mycelium.marketmap.run extract Zep       # needs ANTHROPIC_API_KEY in .env at the repo root
 ```
 
-`marketmap.db` and `.env` are gitignored, so each checkout builds its own. A run of the Extractor over one
-company's pages costs a few cents and is recorded in `runs`.
-
 | File | What it is |
 |---|---|
-| `mycelium/marketmap/store.py` | Tables, run states, insert-only audit log |
-| `mycelium/marketmap/fetch.py` | Fetcher |
-| `mycelium/marketmap/validate.py` | Validator |
-| `mycelium/marketmap/key.py` | Draft answer key loader |
-| `mycelium/marketmap/model.py` | Model adapter: every agent calls `ask(model, system, user, schema)` |
-| `mycelium/marketmap/extract.py` | Extractor and its versioned prompt |
-| `mycelium/marketmap/evals.py` | Extractor evals |
-| `mycelium/marketmap/graph.py` | The shared-links picture |
-| `mycelium/marketmap/run.py` | Command line |
-| `tests/test_marketmap.py` | Offline tests |
+| `mycelium/partner.py` | The tool end to end |
+| `mycelium/agents.py` | The Analyst and its five graded questions |
+| `mycelium/company.py` | The Matcher and the Skeptic |
+| `mycelium/guard.py`, `mycelium/context.py` | The Guard and the context layer stand-in |
+| `mycelium/marketmap/` | Fetcher, Validator, Extractor, the store and the Extractor's evals |
+| `tests/` | The checks |

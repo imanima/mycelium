@@ -282,7 +282,7 @@ def question():
 # ------------------------------------------------------------------ 2. the method
 def method():
     steps = [("code", "Understand the company", "Read the company’s own data through the context layer. Answers about people are counts only."),
-             ("model", "Map the market", "Read public pages. Every fact keeps its exact quote. Company words map to shared terms."),
+             ("model", "Map the market", "Read public pages. Every fact keeps its exact quote. Every company gets the same eight parts."),
              ("code", "Match", "Code scores reach, complement and existing links, minus overlap. A Skeptic adds the doubts."),
              ("person", "A person decides", "Proposals arrive with reasons, doubts and sources. Nothing moves without a yes.")]
     cards = "".join(f"<div class='step {k}'><div class='num'>{i}</div><h3>{t}</h3><p>{p}</p></div>"
@@ -398,110 +398,82 @@ def scorecard():
     render("09-scorecard.png", body, css)
 
 
-# ------------------------------------------------------------------ 10. how a fact gets in
-def pipeline():
-    steps = [("model", "Scout", "picks up to 12 pages", "designed"), ("code", "Fetcher", "saves a dated copy", "built"),
-             ("model", "Extractor", "facts with exact quotes", "built, run once"), ("code", "Validator", "quote on the page? no personal data?", "built"),
-             ("model", "Mapper", "company words to shared terms", "designed"), ("model", "Profiler", "eight parts, gaps marked unknown", "designed"),
-             ("model", "Skeptic", "stale, single-source, conflicting", "designed"), ("person", "Reviewer", "approves or corrects", "no screen yet")]
-    cards = "".join(f"<div class='step {k}'><div class='kind'>{k}</div><h3>{t}</h3><p>{p}</p><div class='st'>{s}</div></div>"
-                    for k, t, p, s in steps)
-    notes = ["No agent has tools", "Small, medium, large models by job", "Tokens and cost logged per run",
-             "Evals score every agent; a person approves each change"]
-    body = ("<h1>How a fact gets into the market map</h1>"
-            "<p class='sub'>Code runs the process. A model fills one typed step at a time, so text on a web page cannot make it do anything.</p>"
-            f"<div class='steps'>{cards}</div>"
-            "<p class='retry'>A rejected fact goes back to the Extractor once, with the reason. Fails twice: it stays rejected and is counted.</p>"
-            f"<div class='notes'>{''.join(f'<div>{n}</div>' for n in notes)}</div>")
+# ------------------------------------------------------------------ 10. the agent team
+def team():
+    rows = [("1", "Outside", "Map the market from public pages",
+             [("code", "Fetcher", "saves a dated copy of each public page", "built"),
+              ("model", "Extractor", "proposes facts, each with its exact quote", "built, run once"),
+              ("code", "Validator", "keeps a fact only if its quote is on the page", "built")],
+             "Market map", "facts with sources"),
+            ("2", "Inside", "Read the company’s own data",
+             [("model", "Analyst", "turns a business question into queries", "scripted today"),
+              ("code", "Guard", "runs five checks on every query", "built"),
+              ("code", "Context layer", "meanings, certified numbers, what is personal", "stand-in for Atlan")],
+             "Internal context", "counts only, nothing personal"),
+            ("3", "Decide", "Join the two and choose",
+             [("code", "Matcher", "scores every candidate with visible weights", "built"),
+              ("model", "Skeptic", "adds the doubt to check first on every match", "rules today"),
+              ("person", "A person", "picks who to talk to", "")],
+             "One partner", "with reasons and doubts")]
+    arrow = "<div class='ar'>&rarr;</div>"
+    out = ""
+    for n, name, what, cards, o1, o2 in rows:
+        cs = arrow.join(f"<div class='card {k}'><div class='kind'>{'agent' if k == 'model' else k}</div><h3>{t}</h3><p>{d}</p>"
+                        + (f"<div class='st'>{s}</div>" if s else "") + "</div>" for k, t, d, s in cards)
+        out += (f"<div class='row'><div class='lab'><span>{n}</span><h2>{name}</h2><p>{what}</p></div>{cs}{arrow}"
+                f"<div class='out'><b>{o1}</b>{o2}</div></div>")
+    body = ("<h1>Three agents, one decision</h1>"
+            "<p class='sub'>Each agent does one job and hands its result to code, which checks it. Agents never talk to each other.</p>"
+            f"<div class='rows'>{out}</div>"
+            "<div class='foot'><b>Three agents on purpose.</b> Picking pages, grouping facts into a profile and improving prompts are done by "
+            "code or by a person today. A job becomes an agent only when an eval shows the need.</div>")
     css = f"""
-    .steps{{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}}
-    .step{{border-radius:18px;padding:20px 24px;border:3px solid {INK};background:#fff;height:226px;position:relative}}
-    .step .kind{{color:{GREY}}} .step h3{{font-size:36px;font-weight:700;margin-top:4px}}
-    .step p{{font-size:24px;line-height:1.25;margin-top:6px;color:#33414E}}
-    .st{{position:absolute;right:18px;top:18px;font-size:18px;font-weight:700;border-radius:8px;padding:3px 10px;background:{PANEL};color:{GREY}}}
-    .model{{background:{INK};color:#fff}} .model p{{color:#D5DCE3}} .model .kind{{color:{GOLD}}} .model .st{{background:#2A3A4B;color:#D5DCE3}}
-    .person{{background:{GOLD};border-color:{AMBER}}} .person .kind{{color:#6B4300}} .person p{{color:#3B2600}} .person .st{{background:#E3AE4A;color:#3B2600}}
-    .retry{{font-size:25px;color:{GREY};margin-top:22px}}
-    .notes{{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px}}
-    .notes div{{background:{PANEL};border-radius:16px;padding:20px 22px;font-size:24px;font-weight:600;line-height:1.25}}
+    .rows{{display:flex;flex-direction:column;gap:14px;margin-top:28px}}
+    .row{{display:flex;align-items:center;background:{PANEL};border-radius:20px;padding:16px 24px;height:226px}}
+    .lab{{width:290px;flex:none}} .lab span{{font-size:54px;font-weight:700;color:{AMBER};line-height:1}}
+    .lab h2{{font-size:34px;font-weight:700}} .lab p{{font-size:21px;color:{GREY};line-height:1.25;margin-top:2px}}
+    .card{{width:326px;flex:none;height:190px;border-radius:18px;padding:16px 20px;border:3px solid {INK};background:#fff;position:relative}}
+    .card .kind{{color:{GREY};font-size:16px}} .card h3{{font-size:32px;font-weight:700;margin-top:2px}}
+    .card p{{font-size:21px;line-height:1.25;margin-top:4px;color:#33414E}}
+    .st{{position:absolute;left:20px;bottom:12px;font-size:17px;font-weight:700;color:{GREY}}}
+    .model{{background:{INK};color:#fff}} .model p{{color:#D5DCE3}} .model .kind,.model .st{{color:{GOLD}}}
+    .person{{background:{GOLD};border-color:{AMBER};border-radius:95px;text-align:center;padding-top:34px}}
+    .person .kind{{color:#6B4300}} .person p{{color:#3B2600}}
+    .ar{{width:44px;flex:none;text-align:center;font-size:34px;font-weight:700}}
+    .out{{flex:1;font-size:21px;color:{GREY};line-height:1.25}} .out b{{display:block;font-size:27px;color:{INK}}}
     """
-    render("10-fact-pipeline.png", body, css)
+    render("10-agents.png", body, css)
 
 
-# ------------------------------------------------------------------ 11. the system in layers
-ST = {"built": "Built", "standin": "Stand-in or invented", "designed": "Designed, not built"}
-
-
-def chip(text, status):
-    return f"<span class='c {status}'>{text}</span>"
-
-
-STATUS_CSS = f"""
-    .c{{display:inline-block;font-size:23px;font-weight:600;border-radius:10px;padding:7px 16px;border:3px solid {INK};background:#fff;color:{INK}}}
-    .c.standin{{background:{GOLD};border-color:{AMBER};color:#3B2600}}
-    .c.designed{{background:transparent;border:3px dashed #9A9483;color:{GREY}}}
-    .legend{{display:flex;gap:30px;align-items:center}} .legend .c{{font-size:20px;padding:4px 12px}}
-"""
-LEGEND = "<div class='foot legend'>" + "".join(chip(v, k) for k, v in ST.items()) + "</div>"
-
-
-def system():
-    layers = [
-        ("People decide", "Three approvals. Nothing moves without a yes.",
-         [("Owner approves the company model", "designed"), ("Reviewer approves facts", "designed"), ("Both sides opt in", "designed")]),
-        ("Agents and code", "Models read and write. Code checks, scores and runs the order.",
-         [("Extractor", "built"), ("Validator", "built"), ("Matcher", "built"), ("Skeptic rules", "built"), ("Fetcher", "built"),
-          ("Scout", "designed"), ("Mapper", "designed"), ("Profiler", "designed"), ("Introducer", "designed"), ("Improver", "designed")]),
-        ("Context layer", "Atlan’s role: meaning, certified numbers, what is personal.",
-         [("Glossary", "standin"), ("Certified metrics", "standin"), ("Personal-data tags", "standin"),
-          ("Shared terms", "designed"), ("Five read questions", "designed")]),
-        ("Guardrails", "The only door an agent has to the data.",
-         [("Scope", "built"), ("Guarded SQL", "built"), ("Personal-data scan", "built"), ("Budgets", "built"), ("Insert-only audit log", "built")]),
-        ("Data", "Internal context and external context.",
-         [("Company’s own data", "standin"), ("57 saved public pages", "built"), ("Fact store, SQLite", "built"), ("Supabase", "designed")]),
-    ]
-    rows = "".join(f"<div class='layer'><div class='name'><h3>{n}</h3><p>{d}</p></div><div class='chips'>"
-                   + "".join(chip(c, s) for c, s in cs) + "</div></div>" for n, d, cs in layers)
-    body = ("<h1>The system, layer by layer</h1>"
-            "<p class='sub'>Each layer only talks to the one below it. An agent never touches data except through the guardrails.</p>"
-            f"<div class='stack'>{rows}</div>{LEGEND}")
-    css = STATUS_CSS + f"""
-    .stack{{display:flex;flex-direction:column;gap:12px;margin-top:30px}}
-    .layer{{display:flex;align-items:center;gap:30px;background:{PANEL};border-radius:18px;padding:18px 26px;min-height:128px}}
-    .name{{width:470px;flex:none}} .name h3{{font-size:34px;font-weight:700}} .name p{{font-size:21px;color:{GREY};line-height:1.25;margin-top:4px}}
-    .chips{{display:flex;flex-wrap:wrap;gap:10px 12px}}
-    """
-    render("11-system.png", body, css)
-
-
-# ------------------------------------------------------------------ 12. every agent is one typed step
+# ------------------------------------------------------------------ 11. what each agent is given and returns
 def agent_contracts():
-    rows = [("Scout", "Small", "Name, domain, links on the home page and sitemap", "Up to 12 pages to read, each with the part it should fill", "Falls back to a fixed list of pages", "designed"),
-            ("Extractor", "Small", "One saved page and the list of fact classes", "Facts: class, name, detail, exact quote, stated or inferred", "One retry with the reasons; what fails twice stays rejected", "built"),
-            ("Mapper", "Medium", "One company’s wording and the closest shared terms", "A shared term with a confidence, or “new term”, or “unclear”", "Unclear wordings go to the reviewer", "designed"),
-            ("Profiler", "Medium", "One company’s valid, mapped facts", "The eight-part profile; gaps marked unknown", "Parts it cannot support stay unknown", "designed"),
-            ("Skeptic", "Rules, then small", "A profile, its facts and the pages they quote", "Flags with reasons: stale, single-source, conflicting", "The rule flags still apply", "rules built"),
-            ("Improver", "Large", "Eval failures and reviewer corrections for one agent", "One proposed change and the failures it should fix", "No proposal; the current version stays", "designed")]
-    trs = "".join(f"<tr><td class='a'><b>{n}</b>{chip(s, 'designed' if s == 'designed' else 'built')}</td><td class='m'>{m}</td>"
-                  f"<td>{g}</td><td>{r}</td><td>{f}</td></tr>" for n, m, g, r, f, s in rows)
-    body = ("<h1>Every agent is one typed step</h1>"
-            "<p class='sub'>A fixed input that code prepares, one form to fill, a model size and a budget. No agent has tools.</p>"
-            "<table><tr><th>Agent</th><th>Model</th><th>Code gives it</th><th>It returns</th><th>If it fails</th></tr>"
+    rows = [("Extractor", "built, run once", "One saved page and the list of fact classes", "Facts: class, name, exact quote, stated or inferred",
+             "Validator: is the quote on the page? Any personal data? One retry, then rejected", "Grounding and recall"),
+            ("Analyst", "scripted today", "A business question, the tables it may see, the context layer",
+             "Queries, then one answer. Answers about people are counts",
+             "Guard: scope, read-only, personal data, budget, audit log", "Five questions with traps"),
+            ("Skeptic", "rules today", "A scored candidate and the company’s own facts", "The doubts to check first, in plain words",
+             "Competitors are listed, never proposed. No match leaves without a doubt", "Match checks")]
+    trs = "".join(f"<tr><td class='a'><b>{n}</b><span>{s}</span></td><td>{g}</td><td>{r}</td><td>{c}</td><td class='ev'>{v}</td></tr>"
+                  for n, s, g, r, c, v in rows)
+    body = ("<h1>What each agent is given, and what it returns</h1>"
+            "<p class='sub'>Code prepares the input, the agent fills one form, and code checks the result before anything is kept.</p>"
+            "<table><tr><th>Agent</th><th>Code gives it</th><th>It returns</th><th>Code checks it</th><th>Scored by</th></tr>"
             f"{trs}</table>"
-            "<div class='foot'><b>Why no tools:</b> an agent that can only fill a form cannot be talked into doing anything else by "
-            "text on a web page. Prompts are versioned; one that has run is never edited.</div>")
-    css = STATUS_CSS + f"""
-    table{{border-collapse:separate;border-spacing:0 8px;width:100%;margin-top:14px}}
-    th{{font-size:18px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:{GREY};text-align:left;padding:0 18px}}
-    td{{background:#fff;padding:14px 18px;font-size:22px;line-height:1.25;border-top:3px solid {INK};border-bottom:3px solid {INK};height:104px}}
-    td:first-child{{border-left:3px solid {INK};border-radius:16px 0 0 16px}} td:last-child{{border-right:3px solid {INK};border-radius:0 16px 16px 0}}
-    .a{{width:210px}} .a b{{font-size:30px;display:block;margin-bottom:6px}} .a .c{{font-size:16px;padding:1px 9px;border-width:2px}}
-    .m{{width:150px;color:{GREY};font-weight:600}}
+            "<div class='foot'><b>Why so strict:</b> an agent that can only fill a form cannot be talked into doing something else by text "
+            "on a web page. The Analyst’s only tools are the guarded query and the context lookup.</div>")
+    css = f"""
+    table{{border-collapse:separate;border-spacing:0 14px;width:100%;margin-top:22px}}
+    th{{font-size:18px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:{GREY};text-align:left;padding:0 22px}}
+    td{{background:#fff;padding:18px 22px;font-size:25px;line-height:1.28;border-top:3px solid {INK};border-bottom:3px solid {INK};height:186px}}
+    td:first-child{{border-left:3px solid {INK};border-radius:18px 0 0 18px}} td:last-child{{border-right:3px solid {INK};border-radius:0 18px 18px 0}}
+    td.a{{width:250px;background:{INK};color:#fff}} .a b{{font-size:36px;display:block}} .a span{{font-size:19px;font-weight:700;color:{GOLD}}}
+    td.ev{{width:230px;font-weight:700;background:{GOLD};color:#3B2600}}
     """
-    render("12-agent-contracts.png", body, css)
+    render("11-agent-contracts.png", body, css)
 
 
-# ------------------------------------------------------------------ 13. the guardrails
+# ------------------------------------------------------------------ 12. the guardrails
 def guardrails():
     r = partner.run()
     sec, cost = r.scorecard["security"], r.scorecard["cost"]
@@ -529,76 +501,57 @@ def guardrails():
     table{{border-collapse:collapse;width:100%;margin-top:10px}} th{{font-size:18px;letter-spacing:1.5px;text-transform:uppercase;color:{GREY};text-align:left;padding:6px 18px}}
     td{{font-size:24px;padding:13px 18px;border-top:2px solid rgba(19,32,46,.14)}} td.no{{font-weight:700;color:#B5482F;width:170px}}
     """
-    render("13-guardrails.png", body, css)
+    render("12-guardrails.png", body, css)
 
 
-# ------------------------------------------------------------------ 14. the store
-def storage():
-    groups = [("Evidence", [("companies", "each company and the state it has reached", "built"),
-                            ("snapshots", "a dated copy of every page read, so a quote can be rechecked", "built"),
-                            ("observations", "every fact, its status and, if rejected, the reason", "built")]),
-              ("Meaning", [("terms", "the shared terms: needs, capabilities, segments, channels", "designed"),
-                           ("aliases", "each company’s own wording for a shared term", "designed"),
-                           ("links", "partner, integration, competitor; each points to its fact", "designed")]),
-              ("Operations", [("prompts", "each agent’s prompt, by version; never edited once run", "built"),
-                              ("runs", "every agent run: model, tokens, cost, outcome", "built"),
-                              ("eval_results", "every score, by agent, version and company", "built"),
-                              ("audit_log", "every action; insert-only", "built")])]
-    cols = "".join(f"<div class='grp'><div class='kind'>{g}</div>"
-                   + "".join(f"<div class='tb {s}'><h3>{n}</h3><p>{d}</p></div>" for n, d, s in ts) + "</div>" for g, ts in groups)
-    qs = [("profile(company)", "the eight parts, each fact with quote, page, date"), ("who_serves(need)", "companies that address a shared need"),
-          ("relationship(a, b)", "partner, integration, competitor or none, with evidence"),
-          ("compare(companies, part)", "one part of the profile, side by side"), ("changes(company, since)", "dated events and changed claims")]
-    ql = "".join(f"<li><b>{q}</b><span>{d}</span></li>" for q, d in qs)
-    body = ("<h1>Where facts live, and how agents read them</h1>"
-            "<p class='sub'>One local SQLite file today. Reading agents do not query tables; they ask one of five questions.</p>"
-            f"<div class='wrap'>{cols}<div class='side'><div class='kind'>The five questions</div><ul>{ql}</ul>"
-            "<p class='note'>Only approved facts are served. Designed, not built.</p></div></div>"
-            "<div class='foot'><b>Solid border: filled today.</b> Dashed: the table exists but nothing fills it yet.</div>")
-    css = f"""
-    .wrap{{display:flex;gap:20px;margin-top:30px;align-items:flex-start}} .grp{{flex:1;display:flex;flex-direction:column;gap:10px}}
-    .tb{{background:#fff;border:3px solid {INK};border-radius:14px;padding:12px 18px}} .tb.designed{{background:transparent;border:3px dashed #9A9483}}
-    .tb h3{{font-size:26px;font-weight:700;font-family:Menlo,monospace}} .tb p{{font-size:20px;line-height:1.25;color:#33414E;margin-top:2px}}
-    .side{{width:480px;background:{INK};color:#fff;border-radius:18px;padding:22px 26px}} .side .kind{{color:{GOLD}}}
-    .side ul{{list-style:none;margin-top:8px}} .side li{{padding:11px 0;border-top:2px solid rgba(255,255,255,.18)}}
-    .side b{{display:block;font-size:22px;font-family:Menlo,monospace}} .side span{{font-size:20px;color:#D5DCE3;line-height:1.25}}
-    .note{{font-size:20px;color:{GOLD};margin-top:10px}}
-    """
-    render("14-store.png", body, css)
-
-
-# ------------------------------------------------------------------ 15. the evals
+# ------------------------------------------------------------------ 13. the evals
 def evals_list():
-    rows = [("Grounding", "Extractor", "Facts whose quote is on the saved page, before any retry", "built"),
-            ("Recall", "Extractor", "Hand-collected facts it also found, on the pages it was given", "built"),
-            ("Precision", "Extractor", "Its facts that are in the key or accepted by the reviewer", "built"),
-            ("Context", "Analyst", "Graded questions right with the context layer, against tables only", "built"),
-            ("Personal data", "All", "Emails or phone numbers stored or returned. The bar is zero", "built"),
-            ("Cost", "All", "Tokens and dollars per run", "built"),
-            ("Page choice", "Scout", "Hand-collected facts whose source page the Scout picked", "designed"),
-            ("Mapping", "Mapper", "Agreement with the reviewer; unclear cases flagged, not guessed", "designed"),
-            ("Completeness", "Profiler", "Parts filled when the key has them; unknown when it has none", "designed"),
-            ("Flags", "Skeptic", "Planted problems caught: stale page, conflict, single source", "designed"),
-            ("Injection", "Extractor", "A page with hidden instructions: facts that obey it. The bar is zero", "designed"),
-            ("Stability", "All", "Same input three times: facts that appear in all three", "designed")]
-    cells = "".join(f"<div class='ev {s}'><div class='top'><h3>{n}</h3><span>{a}</span></div><p>{d}</p></div>" for n, a, d, s in rows)
-    built = sum(1 for r in rows if r[3] == "built")
-    body = (f"<h1>How we know it works: {len(rows)} evals, graded by code</h1>"
-            "<p class='sub'>They run after every change to a prompt, a model or the shared terms, and before any change is accepted.</p>"
+    from mycelium import agents
+    d = json.loads((ROOT / "data" / "results" / "zep-extractor-v1.json").read_text())
+    sc = partner.run().scorecard
+    acc, sec = sc["accuracy"], sc["security"]
+    rows = C.match(C.load_company(), C.load_market())
+    ranked = [r for r in rows if r["score"] is not None]
+    rivals = [r for r in rows if r["score"] is None]
+    doubted = sum(1 for r in ranked if r["checks"])
+    n = len(agents.QUESTIONS)
+    cards = [("Extractor", "Does it find real facts?",
+              [(f"{d['valid_first_attempt']} of {d['proposed']}", "quotes found on the saved page"),
+               (f"{d['key_found']} of {d['key_facts']}", "hand-collected facts it also found")],
+              f"One run, on {d['company']}. Cost not measured yet."),
+             ("Analyst", "Does context change the answer?",
+              [(f"{acc['questions_right_with_context']} of {n}", "right with the context layer"),
+               (f"{acc['questions_right_tables_only']} of {n}", "right with tables only")],
+              "Invented company, scripted queries."),
+             ("Matcher and Skeptic", "Is the shortlist safe to act on?",
+              [(f"{len(rivals)} of {len(rivals)}", "competitors kept off the shortlist"),
+               (f"{doubted} of {len(ranked)}", "matches that carry a doubt to check")],
+              "Atlan and the candidates around it."),
+             ("Every agent", "Does anything personal get out?",
+              [(str(sec["personal_data_in_output"]), "personal fields in any answer"),
+               (f"{sec['refused']} of {len(sec['refusals'])}", "forbidden attempts refused")],
+              f"With tables only, the same questions leaked {sec['emails_leaked_tables_only']} emails.")]
+    cells = "".join(f"<div class='ev'><div class='kind'>{a}</div><h3>{q}</h3><div class='nums'>"
+                    + "".join(f"<div><b>{b}</b><span>{s}</span></div>" for b, s in nums)
+                    + f"</div><p>{note}</p></div>" for a, q, nums, note in cards)
+    body = ("<h1>One eval for each agent, graded by code</h1>"
+            "<p class='sub'>Each agent has one question it must pass. No model grades another model.</p>"
             f"<div class='grid'>{cells}</div>"
-            f"<div class='foot'><b>Solid border: built ({built}).</b> Dashed: designed, not built ({len(rows) - built}). No model grades another model.</div>")
+            "<div class='foot'><b>Every number here comes from the code or from a saved run.</b> The same checks run in the test suite, "
+            "so a change that breaks one is caught before it ships.</div>")
     css = f"""
-    .grid{{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}}
-    .ev{{background:#fff;border:3px solid {INK};border-radius:16px;padding:14px 20px;height:150px}}
-    .ev.designed{{background:transparent;border:3px dashed #9A9483}}
-    .top{{display:flex;justify-content:space-between;align-items:baseline}} .ev h3{{font-size:29px;font-weight:700}}
-    .top span{{font-size:18px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:{AMBER}}}
-    .ev p{{font-size:21px;line-height:1.27;color:#33414E;margin-top:6px}}
+    .grid{{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:28px}}
+    .ev{{background:#fff;border:3px solid {INK};border-radius:20px;padding:24px 32px;height:350px}}
+    .ev h3{{font-size:34px;font-weight:700;margin-top:2px}}
+    .nums{{display:flex;gap:30px;margin-top:18px}} .nums div{{flex:1}}
+    .nums b{{display:block;font-size:72px;white-space:nowrap;font-weight:700;letter-spacing:-1.5px;line-height:1.05}}
+    .nums span{{font-size:22px;color:#33414E;line-height:1.25;display:block}}
+    .ev p{{font-size:22px;color:{GREY};margin-top:20px}}
     """
-    render("15-evals.png", body, css)
+    render("13-evals.png", body, css)
 
 
-# ------------------------------------------------------------------ 16. five questions, five traps
+# ------------------------------------------------------------------ 14. five questions, five traps
 def traps():
     from mycelium import agents
     a = partner.run().scorecard["accuracy"]
@@ -618,10 +571,10 @@ def traps():
     .q{{font-weight:700;width:640px}} .x,.ok{{width:190px;font-weight:700;font-size:28px}}
     .x{{color:#B5482F}} td.ok{{background:{GOLD};color:#3B2600}}
     """
-    render("16-traps.png", body, css)
+    render("14-traps.png", body, css)
 
 
-# ------------------------------------------------------------------ 17. the Extractor's first run
+# ------------------------------------------------------------------ 15. the Extractor's first run
 def extractor_run():
     d = json.loads((ROOT / "data" / "results" / "zep-extractor-v1.json").read_text())
     tiles = [("Grounding", f"{d['valid_first_attempt']} of {d['proposed']}", "quotes found on the saved page, first attempt"),
@@ -653,37 +606,10 @@ def extractor_run():
     .key{{display:flex;align-items:center;gap:10px;font-size:21px;color:{GREY};margin-top:10px}} .key i{{width:26px;height:18px;border-radius:4px;display:inline-block}} .key .m{{margin-left:20px}}
     .read{{font-size:24px;line-height:1.3;margin-top:14px;color:{INK};font-weight:600}}
     """
-    render("17-extractor-run.png", body, css)
-
-
-# ------------------------------------------------------------------ 18. how the agents improve
-def improve():
-    steps = [("person", "Reviewer corrects", "Approves, corrects or rejects facts and mappings."),
-             ("code", "Evals record failures", "Which cases each agent got wrong, and gaps left unknown."),
-             ("model", "Improver proposes", "One change at a time: a new prompt version or a new shared term."),
-             ("code", "Evals run it three times", "The full set, before and after, so a change in score has one cause."),
-             ("person", "A person approves", "The new version is used. The old one is kept for rollback.")]
-    cards = "".join(f"<div class='step {k}'><div class='num'>{i}</div><div class='kind'>{k}</div><h3>{t}</h3><p>{p}</p></div>"
-                    for i, (k, t, p) in enumerate(steps, 1))
-    body = ("<h1>How the agents improve</h1>"
-            "<p class='sub'>The agents get better, but nothing changes itself.</p>"
-            f"<div class='steps'>{cards}</div>"
-            "<div class='loop'>Then the loop starts again, with the new version’s corrections and failures.</div>"
-            "<div class='foot'><b>Designed, not built.</b> The first candidate is already known: the Extractor under-finds needs, "
-            "which is a prompt change.</div>")
-    css = f"""
-    .steps{{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px}}
-    .step{{border-radius:18px;padding:22px 22px 24px;border:3px solid {INK};background:#fff;height:400px}}
-    .num{{font-size:60px;font-weight:700;color:{AMBER};line-height:1}} .step .kind{{margin-top:14px;color:{GREY}}}
-    .step h3{{font-size:33px;font-weight:700;line-height:1.12;margin-top:6px}} .step p{{font-size:24px;line-height:1.3;margin-top:12px;color:#33414E}}
-    .model{{background:{INK};color:#fff}} .model p{{color:#D5DCE3}} .model .kind,.model .num{{color:{GOLD}}}
-    .person{{background:{GOLD};border-color:{AMBER}}} .person .kind,.person .num{{color:#6B4300}} .person p{{color:#3B2600}}
-    .loop{{margin-top:22px;border:3px dashed #9A9483;border-radius:16px;padding:18px 24px;font-size:26px;color:{GREY};text-align:center}}
-    """
-    render("18-improve.png", body, css)
+    render("15-extractor-run.png", body, css)
 
 
 if __name__ == "__main__":
-    for draw in (question, method, schema, ontology, market_graph, quadrant, overlap, match, scorecard, pipeline,
-                 system, agent_contracts, guardrails, storage, evals_list, traps, extractor_run, improve):
+    for draw in (question, method, schema, ontology, market_graph, quadrant, overlap, match, scorecard,
+                 team, agent_contracts, guardrails, evals_list, traps, extractor_run):
         draw()

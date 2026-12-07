@@ -71,59 +71,38 @@ python -m mycelium.partner
 
 ## 6. The agent architecture
 
-Each agent does one small job. Code runs the order. A person approves at three points. The Matcher is
-code, not a model, because scoring has to be repeatable and arguable.
+Three agents, each with one job. Code checks every result, and a person makes the decision. Agents never
+talk to each other.
 
-![The agents: three stages, three approvals](docs/diagrams/4-agent-team.png)
+![Three agents, one decision](docs/story/10-agents.png)
 
-**The system, layer by layer.** Solid means built, gold means a stand-in or invented data, dashed means
-designed and not built yet.
+**Why only three.** An agent earns its place when the job needs reading or judgement. Saving pages,
+checking quotes, guarding queries and scoring matches are code, because code gives the same result every
+time.
 
-![The system, layer by layer](docs/story/11-system.png)
+![What each agent is given, and what it returns](docs/story/11-agent-contracts.png)
 
-**Every agent is one typed step.** Code prepares a fixed input, the agent fills one form, and code checks
-the result. No agent has tools.
+**The Guard.** The Analyst reaches the company's data through one door, and every query passes five checks.
 
-![Every agent is one typed step](docs/story/12-agent-contracts.png)
-
-**How a fact gets into the market map.** The same agents, in the order code runs them.
-
-![How a fact gets into the market map](docs/story/10-fact-pipeline.png)
-
-**Inside one run on a company's own data.** Six checkpoints, in the same order every time.
-
-![Inside one agent run](docs/diagrams/5-agent-run.png)
-
-**The guardrails.** An agent reaches data through one door, and every query passes five checks.
-
-![The only door an agent has to the data](docs/story/13-guardrails.png)
-
-**The store.** Where facts live, and the five questions other agents may ask of it.
-
-![Where facts live, and how agents read them](docs/story/14-store.png)
+![The only door an agent has to the data](docs/story/12-guardrails.png)
 
 The full design is in [docs/architecture.md](docs/architecture.md).
 
 ## 7. Evals
 
-Nothing here is trusted because a model said so. Code grades every agent, and the scores decide whether
-a change is accepted.
+One eval for each agent, graded by code. No model grades another model.
 
-![How we know it works: 12 evals, graded by code](docs/story/15-evals.png)
+![One eval for each agent, graded by code](docs/story/13-evals.png)
 
-**The context eval.** Five questions, each with a trap in the data. The same agent answers with tables
+**The Analyst's eval.** Five questions, each with a trap in the data. The same agent answers with tables
 only, then with the context layer.
 
-![Five questions, five traps](docs/story/16-traps.png)
+![Five questions, five traps](docs/story/14-traps.png)
 
-**The Extractor's first measured run.** The numbers are in `data/results/`, and the write-up is in
-[docs/results.md](docs/results.md).
+**The Extractor's eval.** Its first run, on one company. The numbers are in `data/results/`, and the
+write-up is in [docs/results.md](docs/results.md).
 
-![The Extractor's first run](docs/story/17-extractor-run.png)
-
-**How the agents improve.** One change at a time, scored before and after, approved by a person.
-
-![How the agents improve](docs/story/18-improve.png)
+![The Extractor's first run](docs/story/15-extractor-run.png)
 
 ---
 
