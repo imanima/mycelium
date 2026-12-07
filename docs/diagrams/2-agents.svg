@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="812" viewBox="0 0 1400 812" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif"><title>Mycelium: agent architecture</title><defs><marker id="ah1F2937" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="ah2F7D4F" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F7D4F"/></marker><marker id="ah3ECF8E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3ECF8E"/></marker><marker id="ah4B5563" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/></marker><marker id="ah9CA3AF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9CA3AF"/></marker><marker id="ahC77700" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C77700"/></marker></defs><rect width="100%" height="100%" fill="#FFFFFF"/><rect x="30" y="76" width="1340" height="104" rx="14" fill="#F7FBF8" stroke="#2F7D4F" stroke-width="1.6"/>
+<text x="46" y="100" font-size="14" font-weight="700" fill="#111827">Orchestrator: code, not a model  (the Conference of the Birds&#x27; nine elements)</text>
+<rect x="30" y="210" width="880" height="420" rx="14" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.6"/>
+<text x="46" y="234" font-size="14" font-weight="700" fill="#111827">Partner Matching workflow, version 1</text>
+<path d="M245,281.0 L279,281.0" fill="none" stroke="#4B5563" stroke-width="1.6" marker-end="url(#ah4B5563)"/>
+<path d="M469,281.0 L503,281.0" fill="none" stroke="#4B5563" stroke-width="1.6" marker-end="url(#ah4B5563)"/>
+<path d="M693,281.0 L727,281.0" fill="none" stroke="#4B5563" stroke-width="1.6" marker-end="url(#ah4B5563)"/>
+<path d="M245,421.0 L279,421.0" fill="none" stroke="#4B5563" stroke-width="1.6" marker-end="url(#ah4B5563)"/>
+<path d="M469,421.0 L503,421.0" fill="none" stroke="#4B5563" stroke-width="1.6" marker-end="url(#ah4B5563)"/>
+<path d="M693,421.0 L727,421.0" fill="none" stroke="#4B5563" stroke-width="1.6" marker-end="url(#ah4B5563)"/>
+<path d="M245,563.0 L279,563.0" fill="none" stroke="#4B5563" stroke-width="1.6" marker-end="url(#ah4B5563)"/>
+<path d="M469,563.0 L503,563.0" fill="none" stroke="#4B5563" stroke-width="1.6" marker-end="url(#ah4B5563)"/>
+<path d="M822.0,310 L822.0,350 L150,350 L150.0,392" fill="none" stroke="#4B5563" stroke-width="1.6" marker-end="url(#ah4B5563)"/>
+<path d="M822.0,450 L822.0,490 L150,490 L150.0,532" fill="none" stroke="#4B5563" stroke-width="1.6" marker-end="url(#ah4B5563)"/>
+<rect x="940" y="210" width="430" height="420" rx="14" fill="#FFFDF8" stroke="#C77700" stroke-width="1.6"/>
+<text x="956" y="234" font-size="14" font-weight="700" fill="#111827">Atlan showcase: same question, two runs</text>
+<path d="M1060.0,302 L1060.0,340" fill="none" stroke="#4B5563" stroke-width="1.6" marker-end="url(#ah4B5563)"/>
+<path d="M1060.0,398 L1060.0,436" fill="none" stroke="#4B5563" stroke-width="1.6" marker-end="url(#ah4B5563)"/>
+<path d="M1060.0,488 L1060.0,526" fill="none" stroke="#4B5563" stroke-width="1.6" marker-end="url(#ah4B5563)"/>
+<path d="M1155,360.3 L1172,360 L1172,328 L1190,328.0" fill="none" stroke="#4B5563" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#ah4B5563)"/>
+<path d="M1155,377.7 L1172,378 L1172,410 L1190,410.0" fill="none" stroke="#C77700" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#ahC77700)"/>
+<rect x="30" y="660" width="1340" height="110" rx="14" fill="#FFFFFF" stroke="#3ECF8E" stroke-width="1.6"/>
+<text x="46" y="684" font-size="14" font-weight="700" fill="#111827">Supabase runtime</text>
+<path d="M470,180 L470,210" fill="none" stroke="#2F7D4F" stroke-width="2.4" marker-end="url(#ah2F7D4F)"/>
+<path d="M1155,180 L1155,210" fill="none" stroke="#2F7D4F" stroke-width="2.4" marker-end="url(#ah2F7D4F)"/>
+<path d="M470,630 L470,660" fill="none" stroke="#3ECF8E" stroke-width="2.4" marker-end="url(#ah3ECF8E)"/>
+<path d="M1155,630 L1155,660" fill="none" stroke="#3ECF8E" stroke-width="2.4" marker-end="url(#ah3ECF8E)"/>
+<text x="40" y="34" text-anchor="start" font-size="20" font-weight="700" fill="#111827">Agent architecture</text>
+<text x="40" y="56" text-anchor="start" font-size="12.5" font-weight="400" fill="#4B5563">Code runs the workflow. Models fill one typed step at a time. People approve at three gates.</text>
+<rect x="48" y="114" width="136" height="46" rx="9" fill="#E8F3EC" stroke="#2F7D4F" stroke-width="1.6"/>
+<text x="116.0" y="141.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0F2A1A">Tool registry</text>
+<rect x="195" y="114" width="136" height="46" rx="9" fill="#E8F3EC" stroke="#2F7D4F" stroke-width="1.6"/>
+<text x="263.0" y="141.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0F2A1A">Model adapter</text>
+<rect x="342" y="114" width="136" height="46" rx="9" fill="#E8F3EC" stroke="#2F7D4F" stroke-width="1.6"/>
+<text x="410.0" y="141.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0F2A1A">Loop controller</text>
+<rect x="489" y="114" width="136" height="46" rx="9" fill="#E8F3EC" stroke="#2F7D4F" stroke-width="1.6"/>
+<text x="557.0" y="141.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0F2A1A">Context assembler</text>
+<rect x="636" y="114" width="136" height="46" rx="9" fill="#E8F3EC" stroke="#2F7D4F" stroke-width="1.6"/>
+<text x="704.0" y="141.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0F2A1A">State ledger</text>
+<rect x="783" y="114" width="136" height="46" rx="9" fill="#E8F3EC" stroke="#2F7D4F" stroke-width="1.6"/>
+<text x="851.0" y="141.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0F2A1A">Approval gate</text>
+<rect x="930" y="114" width="136" height="46" rx="9" fill="#E8F3EC" stroke="#2F7D4F" stroke-width="1.6"/>
+<text x="998.0" y="141.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0F2A1A">Validator</text>
+<rect x="1077" y="114" width="136" height="46" rx="9" fill="#E8F3EC" stroke="#2F7D4F" stroke-width="1.6"/>
+<text x="1145.0" y="141.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0F2A1A">Tracer</text>
+<rect x="1224" y="114" width="136" height="46" rx="9" fill="#E8F3EC" stroke="#2F7D4F" stroke-width="1.6"/>
+<text x="1292.0" y="141.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0F2A1A">Memory</text>
+<rect x="55" y="252" width="190" height="58" rx="9" fill="#EEF0FB" stroke="#4453B5" stroke-width="1.6"/>
+<text x="150.0" y="278.5" text-anchor="middle" font-size="14" font-weight="700" fill="#14193D">Profiler</text>
+<text x="150.0" y="294.5" text-anchor="middle" font-size="11.5" fill="#4B5563">large model</text>
+<rect x="279" y="252" width="190" height="58" rx="9" fill="#EEF0FB" stroke="#4453B5" stroke-width="1.6"/>
+<text x="374.0" y="278.5" text-anchor="middle" font-size="14" font-weight="700" fill="#14193D">Extractor</text>
+<text x="374.0" y="294.5" text-anchor="middle" font-size="11.5" fill="#4B5563">small model, no tools</text>
+<rect x="503" y="252" width="190" height="58" rx="9" fill="#EEF0FB" stroke="#4453B5" stroke-width="1.6"/>
+<text x="598.0" y="278.5" text-anchor="middle" font-size="14" font-weight="700" fill="#14193D">Mapper</text>
+<text x="598.0" y="294.5" text-anchor="middle" font-size="11.5" fill="#4B5563">small; large on hard cases</text>
+<rect x="727" y="252" width="190" height="58" rx="29.0" fill="#FFF4E0" stroke="#C77700" stroke-width="1.8"/>
+<text x="822.0" y="278.5" text-anchor="middle" font-size="14" font-weight="700" fill="#3A2400">Owner approves</text>
+<text x="822.0" y="294.5" text-anchor="middle" font-size="11.5" fill="#4B5563">the company model</text>
+<rect x="55" y="392" width="190" height="58" rx="9" fill="#EEF0FB" stroke="#4453B5" stroke-width="1.6"/>
+<text x="150.0" y="418.5" text-anchor="middle" font-size="14" font-weight="700" fill="#14193D">Scout</text>
+<text x="150.0" y="434.5" text-anchor="middle" font-size="11.5" fill="#4B5563">rules, then small model</text>
+<rect x="279" y="392" width="190" height="58" rx="9" fill="#E8F3EC" stroke="#2F7D4F" stroke-width="1.6"/>
+<text x="374.0" y="418.5" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2A1A">Matcher</text>
+<text x="374.0" y="434.5" text-anchor="middle" font-size="11.5" fill="#4B5563">SQL scoring, no model</text>
+<rect x="503" y="392" width="190" height="58" rx="9" fill="#EEF0FB" stroke="#4453B5" stroke-width="1.6"/>
+<text x="598.0" y="418.5" text-anchor="middle" font-size="14" font-weight="700" fill="#14193D">Skeptic</text>
+<text x="598.0" y="434.5" text-anchor="middle" font-size="11.5" fill="#4B5563">rules + small model</text>
+<rect x="727" y="392" width="190" height="58" rx="29.0" fill="#FFF4E0" stroke="#C77700" stroke-width="1.8"/>
+<text x="822.0" y="418.5" text-anchor="middle" font-size="14" font-weight="700" fill="#3A2400">Both founders opt in</text>
+<text x="822.0" y="434.5" text-anchor="middle" font-size="11.5" fill="#4B5563">mutual, field by field</text>
+<rect x="55" y="532" width="190" height="62" rx="9" fill="#EEF0FB" stroke="#4453B5" stroke-width="1.6"/>
+<text x="150.0" y="553.5" text-anchor="middle" font-size="14" font-weight="700" fill="#14193D">Introducer</text>
+<text x="150.0" y="569.5" text-anchor="middle" font-size="11.5" fill="#4B5563">large model;</text>
+<text x="150.0" y="583.5" text-anchor="middle" font-size="11.5" fill="#4B5563">consented fields only</text>
+<rect x="279" y="532" width="190" height="62" rx="31.0" fill="#FFF4E0" stroke="#C77700" stroke-width="1.8"/>
+<text x="374.0" y="560.5" text-anchor="middle" font-size="14" font-weight="700" fill="#3A2400">Owner approves</text>
+<text x="374.0" y="576.5" text-anchor="middle" font-size="11.5" fill="#4B5563">the text</text>
+<rect x="503" y="532" width="190" height="62" rx="9" fill="#E8F3EC" stroke="#2F7D4F" stroke-width="1.6"/>
+<text x="598.0" y="560.5" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2A1A">Sending service</text>
+<text x="598.0" y="576.5" text-anchor="middle" font-size="11.5" fill="#4B5563">adds contact details</text>
+<text x="739" y="560" text-anchor="start" font-size="11.5" font-weight="400" fill="#4B5563">Every step: typed input,</text>
+<text x="739" y="576" text-anchor="start" font-size="11.5" font-weight="400" fill="#4B5563">tool allowlist, output schema,</text>
+<text x="739" y="592" text-anchor="start" font-size="11.5" font-weight="400" fill="#4B5563">budget.</text>
+<rect x="965" y="250" width="190" height="52" rx="9" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.6"/>
+<text x="1060.0" y="273.5" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">Business question</text>
+<text x="1060.0" y="289.5" text-anchor="middle" font-size="11.5" fill="#4B5563">from the 20-question set</text>
+<rect x="965" y="340" width="190" height="58" rx="9" fill="#EEF0FB" stroke="#4453B5" stroke-width="1.6"/>
+<text x="1060.0" y="366.5" text-anchor="middle" font-size="14" font-weight="700" fill="#14193D">Analyst</text>
+<text x="1060.0" y="382.5" text-anchor="middle" font-size="11.5" fill="#4B5563">large model, read-only</text>
+<rect x="965" y="436" width="190" height="52" rx="9" fill="#EEF0FB" stroke="#4453B5" stroke-width="1.6"/>
+<text x="1060.0" y="459.5" text-anchor="middle" font-size="14" font-weight="700" fill="#14193D">Skeptic</text>
+<text x="1060.0" y="475.5" text-anchor="middle" font-size="11.5" fill="#4B5563">re-runs the SQL</text>
+<rect x="965" y="526" width="190" height="62" rx="9" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.6"/>
+<text x="1060.0" y="547.5" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">Scored answer</text>
+<text x="1060.0" y="563.5" text-anchor="middle" font-size="11.5" fill="#4B5563">accuracy, PII leaks,</text>
+<text x="1060.0" y="577.5" text-anchor="middle" font-size="11.5" fill="#4B5563">queries, tokens, time</text>
+<rect x="1190" y="300" width="160" height="56" rx="9" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.6"/>
+<text x="1270.0" y="325.5" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">Run 1</text>
+<text x="1270.0" y="341.5" text-anchor="middle" font-size="11.5" fill="#4B5563">schema only</text>
+<rect x="1190" y="382" width="160" height="56" rx="9" fill="#FFF4E0" stroke="#C77700" stroke-width="1.6"/>
+<text x="1270.0" y="407.5" text-anchor="middle" font-size="14" font-weight="700" fill="#3A2400">Run 2</text>
+<text x="1270.0" y="423.5" text-anchor="middle" font-size="11.5" fill="#4B5563">+ Atlan over MCP</text>
+<text x="1068" y="422" text-anchor="start" font-size="11" fill="#374151" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">SQL + result</text>
+<rect x="50" y="698" width="244" height="52" rx="9" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.6"/>
+<text x="172.0" y="721.5" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">Queues</text>
+<text x="172.0" y="737.5" text-anchor="middle" font-size="11.5" fill="#4B5563">one per step; resume after a gate</text>
+<rect x="314" y="698" width="244" height="52" rx="9" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.6"/>
+<text x="436.0" y="721.5" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">Edge Functions</text>
+<text x="436.0" y="737.5" text-anchor="middle" font-size="11.5" fill="#4B5563">model calls</text>
+<rect x="578" y="698" width="244" height="52" rx="9" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.6"/>
+<text x="700.0" y="721.5" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">Cron</text>
+<text x="700.0" y="737.5" text-anchor="middle" font-size="11.5" fill="#4B5563">Watcher, nightly evals</text>
+<rect x="842" y="698" width="244" height="52" rx="9" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.6"/>
+<text x="964.0" y="721.5" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">Vault</text>
+<text x="964.0" y="737.5" text-anchor="middle" font-size="11.5" fill="#4B5563">model and API keys</text>
+<rect x="1106" y="698" width="244" height="52" rx="9" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.6"/>
+<text x="1228.0" y="721.5" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">Postgres ops schema</text>
+<text x="1228.0" y="737.5" text-anchor="middle" font-size="11.5" fill="#4B5563">runs, audit_log, budgets</text>
+<rect x="40" y="784" width="16" height="12" rx="3" fill="#EEF0FB" stroke="#4453B5" stroke-width="1.4"/>
+<text x="62" y="794.5" text-anchor="start" font-size="11.5" font-weight="400" fill="#374151">Model step</text>
+<rect x="138.0" y="784" width="16" height="12" rx="3" fill="#E8F3EC" stroke="#2F7D4F" stroke-width="1.4"/>
+<text x="160.0" y="794.5" text-anchor="start" font-size="11.5" font-weight="400" fill="#374151">Code</text>
+<rect x="197.6" y="784" width="16" height="12" rx="3" fill="#FFF4E0" stroke="#C77700" stroke-width="1.4"/>
+<text x="219.6" y="794.5" text-anchor="start" font-size="11.5" font-weight="400" fill="#374151">Human gate</text>
+<rect x="295.6" y="784" width="16" height="12" rx="3" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.4"/>
+<text x="317.6" y="794.5" text-anchor="start" font-size="11.5" font-weight="400" fill="#374151">Infrastructure</text></svg>

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif"><title>Mycelium: security, accuracy and observability</title><defs><marker id="ah1F2937" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker><marker id="ah2F7D4F" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F7D4F"/></marker><marker id="ah3ECF8E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3ECF8E"/></marker><marker id="ah4B5563" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/></marker><marker id="ah9CA3AF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9CA3AF"/></marker><marker id="ahC77700" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C77700"/></marker></defs><rect width="100%" height="100%" fill="#FFFFFF"/><rect x="30" y="76" width="1340" height="210" rx="14" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.6"/>
+<text x="46" y="100" font-size="14" font-weight="700" fill="#111827">One agent run</text>
+<path d="M244,154 L270,154" fill="none" stroke="#1F2937" stroke-width="2" marker-end="url(#ah1F2937)"/>
+<path d="M466,154 L492,154" fill="none" stroke="#1F2937" stroke-width="2" marker-end="url(#ah1F2937)"/>
+<path d="M688,154 L714,154" fill="none" stroke="#1F2937" stroke-width="2" marker-end="url(#ah1F2937)"/>
+<path d="M910,154 L936,154" fill="none" stroke="#1F2937" stroke-width="2" marker-end="url(#ah1F2937)"/>
+<path d="M1132,154 L1158,154" fill="none" stroke="#1F2937" stroke-width="2" marker-end="url(#ah1F2937)"/>
+<path d="M812.0,230 L812.0,258 L590.0,258 L590.0,226" fill="none" stroke="#4B5563" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#ah4B5563)"/>
+<rect x="30" y="316" width="420" height="400" rx="14" fill="#FFFAFA" stroke="#B3261E" stroke-width="1.6"/>
+<text x="46" y="340" font-size="14" font-weight="700" fill="#111827">Security</text>
+<rect x="490" y="316" width="420" height="400" rx="14" fill="#F7FBF8" stroke="#2F7D4F" stroke-width="1.6"/>
+<text x="506" y="340" font-size="14" font-weight="700" fill="#111827">Accuracy</text>
+<rect x="950" y="316" width="420" height="400" rx="14" fill="#F8F9FE" stroke="#4453B5" stroke-width="1.6"/>
+<text x="966" y="340" font-size="14" font-weight="700" fill="#111827">Observability and cost</text>
+<text x="40" y="34" text-anchor="start" font-size="20" font-weight="700" fill="#111827">Security, accuracy and observability</text>
+<text x="40" y="56" text-anchor="start" font-size="12.5" font-weight="400" fill="#4B5563">Every agent run passes the same six checkpoints. The tags show which property each checkpoint protects.</text>
+<rect x="48" y="118" width="196" height="72" rx="9" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.6"/>
+<text x="146.0" y="144.5" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">1. Scope set by code</text>
+<text x="146.0" y="160.5" text-anchor="middle" font-size="11.5" fill="#4B5563">company + product in</text>
+<text x="146.0" y="174.5" text-anchor="middle" font-size="11.5" fill="#4B5563">a short-lived token</text>
+<rect x="48" y="202" width="61.8" height="18" rx="9" fill="#B3261E"/>
+<text x="78.9" y="214.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF">Security</text>
+<rect x="270" y="118" width="196" height="72" rx="9" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.6"/>
+<text x="368.0" y="144.5" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">2. Context pack</text>
+<text x="368.0" y="160.5" text-anchor="middle" font-size="11.5" fill="#4B5563">only the scope&#x27;s data;</text>
+<text x="368.0" y="174.5" text-anchor="middle" font-size="11.5" fill="#4B5563">certified definitions</text>
+<rect x="270" y="202" width="61.8" height="18" rx="9" fill="#B3261E"/>
+<text x="300.9" y="214.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF">Security</text>
+<rect x="336.8" y="202" width="61.8" height="18" rx="9" fill="#2F7D4F"/>
+<text x="367.7" y="214.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF">Accuracy</text>
+<rect x="403.6" y="202" width="35.4" height="18" rx="9" fill="#6B7280"/>
+<text x="421.3" y="214.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF">Cost</text>
+<rect x="492" y="118" width="196" height="72" rx="9" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.6"/>
+<text x="590.0" y="144.5" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">3. Model step</text>
+<text x="590.0" y="160.5" text-anchor="middle" font-size="11.5" fill="#4B5563">tool allowlist;</text>
+<text x="590.0" y="174.5" text-anchor="middle" font-size="11.5" fill="#4B5563">web text treated as data</text>
+<rect x="492" y="202" width="61.8" height="18" rx="9" fill="#B3261E"/>
+<text x="522.9" y="214.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF">Security</text>
+<rect x="558.8" y="202" width="94.8" height="18" rx="9" fill="#4453B5"/>
+<text x="606.1999999999999" y="214.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF">Observability</text>
+<rect x="658.5999999999999" y="202" width="35.4" height="18" rx="9" fill="#6B7280"/>
+<text x="676.3" y="214.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF">Cost</text>
+<rect x="714" y="118" width="196" height="72" rx="9" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.6"/>
+<text x="812.0" y="144.5" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">4. Validator</text>
+<text x="812.0" y="160.5" text-anchor="middle" font-size="11.5" fill="#4B5563">schema, quoted sources,</text>
+<text x="812.0" y="174.5" text-anchor="middle" font-size="11.5" fill="#4B5563">rules, PII scan</text>
+<rect x="714" y="202" width="61.8" height="18" rx="9" fill="#2F7D4F"/>
+<text x="744.9" y="214.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF">Accuracy</text>
+<rect x="780.8" y="202" width="61.8" height="18" rx="9" fill="#B3261E"/>
+<text x="811.6999999999999" y="214.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF">Security</text>
+<rect x="936" y="118" width="196" height="72" rx="9" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.6"/>
+<text x="1034.0" y="144.5" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">5. Skeptic</text>
+<text x="1034.0" y="160.5" text-anchor="middle" font-size="11.5" fill="#4B5563">re-runs the SQL;</text>
+<text x="1034.0" y="174.5" text-anchor="middle" font-size="11.5" fill="#4B5563">sample-size grade</text>
+<rect x="936" y="202" width="61.8" height="18" rx="9" fill="#2F7D4F"/>
+<text x="966.9" y="214.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF">Accuracy</text>
+<rect x="1158" y="118" width="196" height="72" rx="9" fill="#FFF4E0" stroke="#C77700" stroke-width="1.6"/>
+<text x="1256.0" y="144.5" text-anchor="middle" font-size="14" font-weight="700" fill="#3A2400">6. Approval gate</text>
+<text x="1256.0" y="160.5" text-anchor="middle" font-size="11.5" fill="#4B5563">a person approves</text>
+<text x="1256.0" y="174.5" text-anchor="middle" font-size="11.5" fill="#4B5563">every write</text>
+<rect x="1158" y="202" width="61.8" height="18" rx="9" fill="#B3261E"/>
+<text x="1188.9" y="214.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF">Security</text>
+<rect x="1224.8" y="202" width="94.8" height="18" rx="9" fill="#4453B5"/>
+<text x="1272.2" y="214.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF">Observability</text>
+<text x="701.0" y="252" text-anchor="middle" font-size="11" fill="#374151" paint-order="stroke" stroke="#FFFFFF" stroke-width="4">fails: retry once, then a person</text>
+<text x="48" y="276" text-anchor="start" font-size="11.5" font-weight="600" fill="#4453B5">Every step writes a trace span and one audit_log row.</text>
+<rect x="48" y="352" width="384" height="58" rx="9" fill="#FDECEA" stroke="#B3261E" stroke-width="1.6"/>
+<text x="240.0" y="378.5" text-anchor="middle" font-size="14" font-weight="700" fill="#3B0D0A">Row-level security by company</text>
+<text x="240.0" y="394.5" text-anchor="middle" font-size="11.5" fill="#4B5563">on every private table</text>
+<rect x="48" y="422" width="384" height="58" rx="9" fill="#FDECEA" stroke="#B3261E" stroke-width="1.6"/>
+<text x="240.0" y="448.5" text-anchor="middle" font-size="14" font-weight="700" fill="#3B0D0A">Functions are the only door</text>
+<text x="240.0" y="464.5" text-anchor="middle" font-size="11.5" fill="#4B5563">agents&#x27; role has no table grants</text>
+<rect x="48" y="492" width="384" height="58" rx="9" fill="#FDECEA" stroke="#B3261E" stroke-width="1.6"/>
+<text x="240.0" y="518.5" text-anchor="middle" font-size="14" font-weight="700" fill="#3B0D0A">Hashed emails; contacts apart</text>
+<text x="240.0" y="534.5" text-anchor="middle" font-size="11.5" fill="#4B5563">agents see IDs, never addresses</text>
+<rect x="48" y="562" width="384" height="58" rx="9" fill="#FDECEA" stroke="#B3261E" stroke-width="1.6"/>
+<text x="240.0" y="588.5" text-anchor="middle" font-size="14" font-weight="700" fill="#3B0D0A">Consent checked twice</text>
+<text x="240.0" y="604.5" text-anchor="middle" font-size="11.5" fill="#4B5563">at match time and at send time</text>
+<rect x="48" y="632" width="384" height="58" rx="9" fill="#FDECEA" stroke="#B3261E" stroke-width="1.6"/>
+<text x="240.0" y="658.5" text-anchor="middle" font-size="14" font-weight="700" fill="#3B0D0A">Keys in Vault</text>
+<text x="240.0" y="674.5" text-anchor="middle" font-size="11.5" fill="#4B5563">no service key ever reaches an agent</text>
+<rect x="508" y="352" width="384" height="58" rx="9" fill="#E8F3EC" stroke="#2F7D4F" stroke-width="1.6"/>
+<text x="700.0" y="378.5" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2A1A">Certified metrics + glossary</text>
+<text x="700.0" y="394.5" text-anchor="middle" font-size="11.5" fill="#4B5563">from Atlan; a metrics table until then</text>
+<rect x="508" y="422" width="384" height="58" rx="9" fill="#E8F3EC" stroke="#2F7D4F" stroke-width="1.6"/>
+<text x="700.0" y="448.5" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2A1A">SQL computes, the model explains</text>
+<text x="700.0" y="464.5" text-anchor="middle" font-size="11.5" fill="#4B5563">answers carry their SQL</text>
+<rect x="508" y="492" width="384" height="58" rx="9" fill="#E8F3EC" stroke="#2F7D4F" stroke-width="1.6"/>
+<text x="700.0" y="518.5" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2A1A">Every fact quotes its source</text>
+<text x="700.0" y="534.5" text-anchor="middle" font-size="11.5" fill="#4B5563">checked against the snapshot</text>
+<rect x="508" y="562" width="384" height="58" rx="9" fill="#E8F3EC" stroke="#2F7D4F" stroke-width="1.6"/>
+<text x="700.0" y="588.5" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2A1A">Evals on a Supabase branch</text>
+<text x="700.0" y="604.5" text-anchor="middle" font-size="11.5" fill="#4B5563">before any change merges</text>
+<rect x="508" y="632" width="384" height="58" rx="9" fill="#E8F3EC" stroke="#2F7D4F" stroke-width="1.6"/>
+<text x="700.0" y="658.5" text-anchor="middle" font-size="14" font-weight="700" fill="#0F2A1A">Corrections become test cases</text>
+<text x="700.0" y="674.5" text-anchor="middle" font-size="11.5" fill="#4B5563">the same mistake never twice</text>
+<rect x="968" y="352" width="384" height="58" rx="9" fill="#EEF0FB" stroke="#4453B5" stroke-width="1.6"/>
+<text x="1160.0" y="378.5" text-anchor="middle" font-size="14" font-weight="700" fill="#14193D">Trace span per step</text>
+<text x="1160.0" y="394.5" text-anchor="middle" font-size="11.5" fill="#4B5563">scope, tools, tokens, cost, outcome</text>
+<rect x="968" y="422" width="384" height="58" rx="9" fill="#EEF0FB" stroke="#4453B5" stroke-width="1.6"/>
+<text x="1160.0" y="448.5" text-anchor="middle" font-size="14" font-weight="700" fill="#14193D">audit_log, insert-only</text>
+<text x="1160.0" y="464.5" text-anchor="middle" font-size="11.5" fill="#4B5563">pgaudit underneath</text>
+<rect x="968" y="492" width="384" height="58" rx="9" fill="#EEF0FB" stroke="#4453B5" stroke-width="1.6"/>
+<text x="1160.0" y="518.5" text-anchor="middle" font-size="14" font-weight="700" fill="#14193D">Budgets per run</text>
+<text x="1160.0" y="534.5" text-anchor="middle" font-size="11.5" fill="#4B5563">stop with a labeled partial result</text>
+<rect x="968" y="562" width="384" height="58" rx="9" fill="#EEF0FB" stroke="#4453B5" stroke-width="1.6"/>
+<text x="1160.0" y="588.5" text-anchor="middle" font-size="14" font-weight="700" fill="#14193D">Alerts</text>
+<text x="1160.0" y="604.5" text-anchor="middle" font-size="11.5" fill="#4B5563">blocked reads, planted instructions</text>
+<rect x="968" y="632" width="384" height="58" rx="9" fill="#EEF0FB" stroke="#4453B5" stroke-width="1.6"/>
+<text x="1160.0" y="658.5" text-anchor="middle" font-size="14" font-weight="700" fill="#14193D">Unit cost</text>
+<text x="1160.0" y="674.5" text-anchor="middle" font-size="11.5" fill="#4B5563">per company, per match, per answer</text>
+<text x="40" y="742" text-anchor="start" font-size="11.5" font-weight="400" fill="#4B5563">Guardrails sit in three tiers: never broken (database rules), flagged (the Skeptic), flexible (prompts and the owner&#x27;s edits).</text></svg>
