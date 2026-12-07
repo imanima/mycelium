@@ -12,6 +12,24 @@ serves the same customers). Notebooks 01–03 test the data ring on a synthetic 
 correctly and safely only with context. Notebook 04 builds the company ring for ten real context-layer companies from their public
 pages only, and joins them through shared need terms to find partners. No private or personal data is used anywhere.
 
+## Current focus: the market map
+
+The active work is a market map of context engineering for AI agents, built by agents and checked by code.
+Five companies first (Atlan, Neo4j, Glean, Zep, Collibra), public pages only, stored in one local SQLite file.
+
+**Read [docs/market-map-architecture.md](docs/market-map-architecture.md) first.** It defines the agents, the
+process, the storage, the evals and the improvement loop, with diagrams, and says what is built so far.
+
+```bash
+pip install -r requirements.txt
+python -m pytest -q                                # 15 checks, no key or network needed
+python -m mycelium.marketmap.run key               # saves the source pages, loads the draft answer key
+echo "ANTHROPIC_API_KEY=sk-ant-..." > .env         # your own key; .env is gitignored
+python -m mycelium.marketmap.run extract Zep       # runs the Extractor on Zep and prints its scores
+```
+
+Everything below this section is the earlier work the market map grew out of.
+
 ## The architecture
 
 ### 1. Data
@@ -33,7 +51,7 @@ Every agent run passes the same six checkpoints.
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q          # 11 checks: traps, guardrails, audit log, budgets, loader, company models, matching
+python -m pytest -q          # 15 checks; see tests/
 jupyter lab notebooks/
 ```
 
@@ -56,11 +74,20 @@ mycelium/
   db.py         Supabase when DATABASE_URL is set, a local copy otherwise
   company.py    a company as an ontology; rarity-weighted Matcher and Skeptic
   style.py      one chart style for every notebook, colorblind-safe palette
+  marketmap/    the market map (see docs/market-map-architecture.md)
+    store.py      the SQLite tables, the run states, the insert-only audit log
+    fetch.py      Fetcher: saves a dated copy of a page; stays on the company's domain, obeys robots.txt
+    validate.py   Validator: a fact is valid only if its quote is on the saved page
+    key.py        loads the draft answer key from data/ through the same Validator
+    model.py      the one place that calls Claude
+    extract.py    Extractor: one page in, quoted facts out, one retry on rejects
+    evals.py      grounding, recall and precision for the Extractor
+    run.py        command line for the steps above
 data/           eleven company models (public, sourced) and Atlan's hand-scored market candidates
 scripts/        verify_quotes.py: checks every quote against its live source page
 notebooks/      the four demo notebooks, with outputs; build_04.py writes notebook 04
 sql/            Supabase schemas, ops tables and the demo schema
-docs/diagrams/  the three diagrams; edit build.py and run it to redraw them
+docs/           market-map-architecture.md; diagrams/ holds the three older diagrams (edit build.py to redraw)
 tests/          pytest checks
 ```
 
