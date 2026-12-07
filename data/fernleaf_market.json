@@ -1,0 +1,95 @@
+{
+  "home": "Fernleaf Software (synthetic)",
+  "note": "External context for the synthetic company. Every company here is invented. In a real run each fact comes from a public page and keeps its URL and a short quote; here the sources are marked synthetic.",
+  "status": "proposed",
+  "companies": [
+    {
+      "name": "Trailhead Onboarding (synthetic)",
+      "offers": "guided onboarding services",
+      "relationship": "possible partner",
+      "segments": ["Startup", "Mid-market"],
+      "addresses": ["onboarding"],
+      "sells": [],
+      "integrates_with": ["Pulse Analytics"],
+      "source": "synthetic://trailhead-onboarding/customers",
+      "quote": "We onboard startup and mid-market teams onto their analytics tools."
+    },
+    {
+      "name": "Bridgeway Connect (synthetic)",
+      "offers": "integration platform",
+      "relationship": "possible partner",
+      "segments": ["Startup", "Mid-market", "Enterprise"],
+      "addresses": ["integrations"],
+      "sells": ["automation"],
+      "integrates_with": ["Pulse Analytics", "Relay Workflows"],
+      "source": "synthetic://bridgeway-connect/integrations",
+      "quote": "Connect your tools and automate the hand-offs between them."
+    },
+    {
+      "name": "Clearwater Data (synthetic)",
+      "offers": "data quality checks",
+      "relationship": "possible partner",
+      "segments": ["Mid-market", "Enterprise"],
+      "addresses": ["data quality"],
+      "sells": [],
+      "integrates_with": [],
+      "source": "synthetic://clearwater-data/product",
+      "quote": "Catch bad data before it reaches a dashboard."
+    },
+    {
+      "name": "Lumen Insights (synthetic)",
+      "offers": "analytics with onboarding included",
+      "relationship": "competitor",
+      "segments": ["Startup", "Mid-market"],
+      "addresses": ["onboarding", "reporting"],
+      "sells": ["analytics"],
+      "integrates_with": [],
+      "source": "synthetic://lumen-insights/pricing",
+      "quote": "Analytics for growing teams, with onboarding in every plan."
+    },
+    {
+      "name": "Fortress Review (synthetic)",
+      "offers": "security questionnaires",
+      "relationship": "possible partner",
+      "segments": ["Enterprise"],
+      "addresses": ["security review"],
+      "sells": [],
+      "integrates_with": [],
+      "source": "synthetic://fortress-review/solutions",
+      "quote": "Answer enterprise security reviews in days."
+    },
+    {
+      "name": "Wayfinder Training (synthetic)",
+      "offers": "live onboarding workshops for large teams",
+      "relationship": "possible partner",
+      "segments": ["Enterprise"],
+      "addresses": ["onboarding"],
+      "sells": [],
+      "integrates_with": [],
+      "source": "synthetic://wayfinder-training/enterprise",
+      "quote": "On-site onboarding workshops for enterprise roll-outs."
+    },
+    {
+      "name": "Meridian Dashboards (synthetic)",
+      "offers": "reporting templates and dashboards",
+      "relationship": "possible partner",
+      "segments": ["Startup"],
+      "addresses": ["reporting"],
+      "sells": ["analytics"],
+      "integrates_with": ["Harbor Storage"],
+      "source": "synthetic://meridian-dashboards/templates",
+      "quote": "Ready-made reports for early-stage teams."
+    },
+    {
+      "name": "Tallyworks Billing (synthetic)",
+      "offers": "pricing and billing tools",
+      "relationship": "possible partner",
+      "segments": ["Startup", "Mid-market"],
+      "addresses": ["pricing"],
+      "sells": [],
+      "integrates_with": [],
+      "source": "synthetic://tallyworks-billing/product",
+      "quote": "Usage-based pricing without a billing team."
+    }
+  ]
+}
