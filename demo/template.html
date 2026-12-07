@@ -1,0 +1,404 @@
+<title>Mycelium Live Demo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one stage, one scene at a time, a step bar on top. Built to be clicked through on a shared screen. */
+:root {
+  --bg: #F6F4EE; --surface: #FBFAF6; --sunk: #ECE8DD; --line: #D9D3C3;
+  --ink: #13202E; --muted: #4A5568; --faint: #6B7385;
+  --accent: #D9952B; --accent-ink: #8A5A10; --accent-soft: #F7E8CB;
+  --bad: #A8271F; --bad-soft: #FBE7E5; --good: #24704A; --good-soft: #E0F0E6;
+  --navy: #13202E; --on-navy: #F6F4EE; --on-navy-dim: #C9D3DF;
+  --display: 'Space Grotesk', 'Avenir Next', 'Segoe UI', sans-serif;
+  --text: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0F1924; --surface: #172433; --sunk: #1D2D40; --line: #33465C;
+  --ink: #F1EEE6; --muted: #C2CBD7; --faint: #97A3B3;
+  --accent: #E3A545; --accent-ink: #F0BE6E; --accent-soft: #3A2C12;
+  --bad: #F0958D; --bad-soft: #3B1B19; --good: #7BCB9E; --good-soft: #173526;
+  --navy: #213347; --on-navy: #F6F4EE; --on-navy-dim: #C9D3DF; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0F1924; --surface: #172433; --sunk: #1D2D40; --line: #33465C;
+  --ink: #F1EEE6; --muted: #C2CBD7; --faint: #97A3B3;
+  --accent: #E3A545; --accent-ink: #F0BE6E; --accent-soft: #3A2C12;
+  --bad: #F0958D; --bad-soft: #3B1B19; --good: #7BCB9E; --good-soft: #173526;
+  --navy: #213347; --on-navy: #F6F4EE; --on-navy-dim: #C9D3DF; color-scheme: dark }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-family: var(--text); font-size: 18px; line-height: 1.5; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; letter-spacing: -0.01em; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: var(--accent-ink); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+.wrap { max-width: 1240px; margin: 0 auto; padding-block: 0 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* step bar */
+.bar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 16px 0; border-bottom: 2px solid var(--line); }
+.brand { font-family: var(--display); font-weight: 700; font-size: 22px; margin-right: 8px; }
+.steps { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; min-width: 0; }
+.step { background: none; border: 2px solid transparent; border-radius: 999px; padding: 6px 14px; font-size: 15px; font-weight: 500; color: var(--faint); }
+.step b { font-family: var(--display); margin-right: 6px; }
+.step[aria-current="step"] { background: var(--navy); color: var(--on-navy); }
+.step.done { color: var(--ink); }
+.nav { display: flex; gap: 8px; }
+.nav button { background: var(--surface); border: 2px solid var(--line); border-radius: 10px; padding: 8px 16px; font-weight: 600; }
+.nav button.primary { background: var(--accent); border-color: var(--accent); color: #13202E; }
+.nav button:disabled { opacity: .4; cursor: default; }
+
+/* scenes */
+.scene { padding-top: 36px; display: flex; flex-direction: column; gap: 24px; }
+.eyebrow { font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); }
+.scene h1 { font-size: clamp(2rem, 4.6vw, 3.5rem); line-height: 1.05; font-weight: 600; }
+.scene h2 { font-size: clamp(1.6rem, 3.2vw, 2.5rem); line-height: 1.1; font-weight: 600; }
+.lead { font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: var(--muted); max-width: 62ch; }
+.next-line { font-size: 1.1rem; background: var(--navy); color: var(--on-navy); border-radius: 14px; padding: 16px 22px; }
+.next-line b { color: var(--accent); }
+.note { font-size: 15.5px; color: var(--faint); }
+.pill { display: inline-block; font-size: 13px; font-weight: 600; border-radius: 999px; padding: 3px 10px; background: var(--sunk); color: var(--muted); white-space: nowrap; }
+.pill.real { background: var(--good-soft); color: var(--good); }
+.pill.test { background: var(--accent-soft); color: var(--accent-ink); }
+
+/* 1 ask */
+.ask { min-height: 56vh; justify-content: center; gap: 28px; }
+.ask-btn { align-self: flex-start; background: var(--accent); color: #13202E; border: none; border-radius: 14px; padding: 16px 28px; font-family: var(--display); font-size: 1.35rem; font-weight: 600; }
+.ask-meta { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+/* 2 outside */
+.counts { display: flex; gap: 28px; flex-wrap: wrap; }
+.count b { font-family: var(--display); font-size: 2.6rem; line-height: 1; font-variant-numeric: tabular-nums; display: block; }
+.count span { color: var(--muted); font-size: 15px; }
+.groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.group { background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.group h3 { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); font-family: var(--text); font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { background: var(--bg); border: 2px solid var(--line); border-radius: 9px; padding: 6px 11px; font-size: 16px; font-weight: 500; text-align: left; animation: rise .45s ease-out both; animation-delay: calc(var(--i) * 28ms); }
+.chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+.fact { background: var(--accent-soft); border: 2px solid var(--accent); border-radius: 14px; padding: 16px 20px; display: flex; gap: 8px 24px; flex-wrap: wrap; align-items: baseline; }
+.fact h3 { font-size: 1.3rem; }
+.fact p { color: var(--ink); flex: 1; min-width: 12ch; }
+
+/* 3 match */
+.match { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
+.rows { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.row { background: var(--surface); border: 2px solid var(--line); border-radius: 14px; overflow: hidden; }
+.row.top { border-color: var(--accent); }
+.row-head { width: 100%; background: none; border: none; display: grid; grid-template-columns: 150px 170px minmax(0, 1fr) 54px; gap: 14px; align-items: center; padding: 14px 18px; text-align: left; }
+.row-name { font-family: var(--display); font-size: 1.35rem; font-weight: 600; }
+.row-type { font-size: 15.5px; color: var(--muted); }
+.track { height: 20px; background: var(--sunk); border-radius: 6px; overflow: hidden; }
+.fill { height: 100%; background: var(--accent); border-radius: 6px; transition: width .35s ease; }
+.row-score { font-family: var(--display); font-size: 1.5rem; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.row-body { border-top: 2px solid var(--line); padding: 14px 18px 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; }
+.part { font-size: 16.5px; color: var(--muted); }
+.part b { color: var(--ink); }
+.part .v { font-family: var(--display); font-weight: 600; color: var(--accent-ink); margin-right: 6px; font-variant-numeric: tabular-nums; }
+.doubts { grid-column: 1 / -1; font-size: 16.5px; background: var(--bg); border-radius: 10px; padding: 10px 14px; }
+.doubts b { color: var(--bad); }
+.row.out { opacity: .78; }
+.row.out .row-head { grid-template-columns: 150px minmax(0, 1fr); cursor: default; }
+.weights { background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 14px; position: sticky; top: 12px; }
+.weights h3 { font-size: 1.1rem; }
+.w label { display: flex; justify-content: space-between; font-size: 15px; font-weight: 500; }
+.w output { font-family: var(--display); font-weight: 600; font-variant-numeric: tabular-nums; }
+.w input { width: 100%; accent-color: var(--accent); }
+.weights button { background: var(--bg); border: 2px solid var(--line); border-radius: 10px; padding: 8px 12px; font-weight: 600; }
+.formula { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+/* 4 inside */
+.switch-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.switch { display: flex; align-items: center; gap: 14px; background: var(--surface); border: 2px solid var(--line); border-radius: 999px; padding: 8px 20px 8px 8px; font-family: var(--display); font-size: 1.25rem; font-weight: 600; }
+.knob { width: 64px; height: 36px; border-radius: 999px; background: var(--sunk); position: relative; transition: background .25s; flex-shrink: 0; }
+.knob::after { content: ""; position: absolute; top: 4px; left: 4px; width: 28px; height: 28px; border-radius: 50%; background: var(--faint); transition: transform .25s, background .25s; }
+.switch[aria-checked="true"] { border-color: var(--good); }
+.switch[aria-checked="true"] .knob { background: var(--good-soft); }
+.switch[aria-checked="true"] .knob::after { transform: translateX(28px); background: var(--good); }
+.tally { display: flex; gap: 28px; flex-wrap: wrap; }
+.tally b { font-family: var(--display); font-size: 2.4rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.tally span { display: block; font-size: 15px; color: var(--muted); }
+.tally .bad b { color: var(--bad); } .tally .ok b { color: var(--good); }
+.qa { display: flex; flex-direction: column; border-top: 2px solid var(--line); }
+.qa-row { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr) minmax(0, 1.1fr); gap: 8px 24px; padding: 13px 4px; border-bottom: 2px solid var(--line); align-items: center; }
+.qa-q { font-weight: 500; }
+.qa-a { font-family: var(--display); font-size: 1.3rem; font-weight: 600; }
+.qa-why { font-size: 16.5px; color: var(--muted); }
+.off .qa-a { color: var(--bad); } .on .qa-a { color: var(--good); }
+.mark { display: inline-block; width: 1.3em; }
+details.pack { background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 12px 18px; }
+details.pack summary { cursor: pointer; font-weight: 600; }
+details.pack pre { font-family: var(--mono); font-size: 13.5px; white-space: pre-wrap; overflow-wrap: anywhere; margin: 12px 0 0; color: var(--muted); }
+
+/* 5 score */
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tile { background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.tile .k { font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); }
+.tile .big { font-family: var(--display); font-size: 3.4rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.tile .cap { font-size: 1.05rem; }
+.tile .li { font-size: 16.5px; color: var(--muted); border-top: 2px solid var(--line); padding-top: 8px; }
+.truth { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.truth > div { border-radius: 14px; padding: 18px 22px; display: flex; flex-direction: column; gap: 8px; }
+.truth .is { background: var(--good-soft); } .truth .isnt { background: var(--bad-soft); }
+.truth h3 { font-size: 1.15rem; }
+.truth p { font-size: 16px; }
+.closing { font-family: var(--display); font-size: clamp(1.5rem, 3vw, 2.3rem); font-weight: 600; line-height: 1.15; }
+
+@media (max-width: 900px) {
+  .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .match { grid-template-columns: minmax(0, 1fr); }
+  .weights { position: static; }
+  .row-head { grid-template-columns: minmax(0, 1fr) 54px; }
+  .row-head .row-type, .row-head .track { grid-column: 1 / -1; }
+  .row-body, .tiles, .truth { grid-template-columns: minmax(0, 1fr); }
+  .qa-row { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) { .groups { grid-template-columns: minmax(0, 1fr); } .nav button span { display: none; } }
+@media (prefers-reduced-motion: reduce) { .chip { animation: none; } .fill, .knob, .knob::after { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header class="bar">
+    <span class="brand">Mycelium</span>
+    <nav class="steps" aria-label="Demo steps" id="steps"></nav>
+    <div class="nav">
+      <button id="prev" type="button" aria-label="Previous step">←<span> Back</span></button>
+      <button id="next" type="button" class="primary" aria-label="Next step"><span>Next </span>→</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="scene ask" id="ask">
+      <p class="eyebrow">A question every B2B company asks</p>
+      <h1>Which partner would bring Atlan new customers?</h1>
+      <p class="lead">Mycelium is an agent I built to answer that. It reads a company from the outside, then shows what only the inside can tell.</p>
+      <button class="ask-btn" type="button" id="go">Ask Mycelium →</button>
+      <div class="ask-meta">
+        <span class="pill real">Real: Atlan’s public pages</span>
+        <span class="pill test">Test company: the inside half</span>
+        <span class="note">Built by Nima Imani with Claude. Pages read on <span id="retrieved"></span>.</span>
+      </div>
+    </section>
+
+    <section class="scene" id="outside" hidden>
+      <p class="eyebrow">From the outside <span class="pill real">Real data</span></p>
+      <h2>First it reads the company: Atlan, from its public pages</h2>
+      <div class="counts">
+        <div class="count"><b id="n-facts"></b><span>facts read</span></div>
+        <div class="count"><b id="n-src"></b><span>carry their source</span></div>
+        <div class="count"><b>0</b><span>from inside Atlan</span></div>
+      </div>
+      <div class="fact" id="fact" aria-live="polite"></div>
+      <div class="groups" id="groups"></div>
+      <p class="note">Every fact is proposed, not reviewed by Atlan. Click one to see where it came from. Correct me where the public pages are wrong.</p>
+      <p class="next-line"><b>Next:</b> the same reading for seven companies around Atlan, then the match.</p>
+    </section>
+
+    <section class="scene" id="match" hidden>
+      <p class="eyebrow">The match <span class="pill real">Real data</span></p>
+      <h2>Then it ranks who would bring Atlan customers</h2>
+      <div class="match">
+        <div class="rows" id="rows"></div>
+        <aside class="weights" aria-label="Scoring weights">
+          <h3>The rules are visible</h3>
+          <p class="formula">score = reach + complement + link − overlap</p>
+          <div id="sliders"></div>
+          <button type="button" id="reset">Reset weights</button>
+          <p class="note">Each part is 0 to 3, read from public pages by me and Claude. Change a weight and the order changes.</p>
+        </aside>
+      </div>
+      <p class="next-line"><b>The limit:</b> reach and overlap are guesses from the outside. The real numbers are in the company’s own CRM and billing.</p>
+    </section>
+
+    <section class="scene" id="inside" hidden>
+      <p class="eyebrow">From the inside <span class="pill test">Test company</span></p>
+      <h2>Inside data needs context, or the agent gets it wrong</h2>
+      <p class="lead">I cannot see inside Atlan. So I invented a company with the traps real data has, and asked an agent five business questions. Flip the switch.</p>
+      <div class="switch-row">
+        <button class="switch" type="button" role="switch" aria-checked="false" id="ctx"><span class="knob"></span><span id="ctx-label">Context layer: off</span></button>
+        <div class="tally" id="tally"></div>
+      </div>
+      <div class="qa" id="qa"></div>
+      <details class="pack"><summary>What the agent reads for the first question when context is on</summary><pre id="pack"></pre></details>
+      <p class="next-line"><b>The point:</b> nothing about the model changed. In a company that runs Atlan, this context already exists.</p>
+    </section>
+
+    <section class="scene" id="score" hidden>
+      <p class="eyebrow">Scored, and what is real <span class="pill test">Test company</span></p>
+      <h2>The test-company run, scored on three things</h2>
+      <div class="tiles" id="tiles"></div>
+      <div class="truth">
+        <div class="is"><h3>Real today</h3>
+          <p>Atlan and its market, read from public pages, every fact with its source.</p>
+          <p>The agent’s limits: read-only, counts only, every query logged.</p>
+          <p>The grading: by code against a certified answer, not by a model.</p></div>
+        <div class="isnt"><h3>Not real yet</h3>
+          <p>The context layer is a stand-in file, not an Atlan workspace.</p>
+          <p>The inside company is invented, and its queries are scripted.</p>
+          <p>The match scores are my reading of public pages, waiting for review.</p></div>
+      </div>
+      <p class="next-line"><b>Next step:</b> connect a real Atlan workspace over MCP, so the stand-in file becomes a real catalog.</p>
+      <p class="closing">Where do you already see this in your customers?</p>
+      <p class="note">Code: <a href="https://github.com/imanima/mycelium" target="_blank" rel="noopener">github.com/imanima/mycelium</a></p>
+    </section>
+  </main>
+</div>
+
+<script type="application/json" id="data">/*__DATA__*/</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var $ = function (id) { return document.getElementById(id); };
+  var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  var host = function (u) { try { var x = new URL(u); return x.hostname.replace(/^www\./, '') + (x.pathname.length > 1 ? x.pathname : ''); } catch (e) { return u; } };
+  var link = function (u) { var a = el('a', null, host(u) + ' ↗'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; return a; };
+
+  /* ---------- steps ---------- */
+  var SCENES = [['ask', 'The question'], ['outside', 'From the outside'], ['match', 'The match'], ['inside', 'From the inside'], ['score', 'Scored']];
+  var cur = 0;
+  SCENES.forEach(function (s, i) {
+    var b = el('button', 'step'); b.type = 'button';
+    b.appendChild(el('b', null, String(i + 1))); b.appendChild(document.createTextNode(s[1]));
+    b.addEventListener('click', function () { show(i, true); }); $('steps').appendChild(b);
+  });
+  function show(i, push) {
+    cur = Math.max(0, Math.min(SCENES.length - 1, i));
+    SCENES.forEach(function (s, k) {
+      $(s[0]).hidden = k !== cur;
+      var b = $('steps').children[k];
+      if (k === cur) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+      b.classList.toggle('done', k < cur);
+    });
+    $('prev').disabled = cur === 0; $('next').disabled = cur === SCENES.length - 1;
+    if (push) { try { location.hash = SCENES[cur][0]; } catch (e) {} }
+    window.scrollTo(0, 0);
+  }
+  $('prev').addEventListener('click', function () { show(cur - 1, true); });
+  $('next').addEventListener('click', function () { show(cur + 1, true); });
+  $('go').addEventListener('click', function () { show(1, true); });
+  document.addEventListener('keydown', function (e) {
+    var t = e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT' || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { show(cur + 1, true); e.preventDefault(); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { show(cur - 1, true); e.preventDefault(); }
+  });
+  function fromHash() { var h = location.hash.replace('#', ''); var i = SCENES.findIndex(function (s) { return s[0] === h; }); show(i < 0 ? 0 : i, false); }
+  window.addEventListener('hashchange', fromHash);
+
+  /* ---------- 1 outside ---------- */
+  $('retrieved').textContent = new Date(D.retrieved + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  $('n-facts').textContent = D.facts.length;
+  $('n-src').textContent = D.facts.filter(function (f) { return f.source; }).length;
+  var pressed = null;
+  function pick(f, btn) {
+    if (pressed) pressed.setAttribute('aria-pressed', 'false');
+    pressed = btn; btn.setAttribute('aria-pressed', 'true');
+    var box = $('fact'); box.textContent = '';
+    box.appendChild(el('h3', null, f.name)); box.appendChild(el('p', null, f.group + ': ' + f.note + '.'));
+    var s = el('span', 'note', 'Source: '); s.appendChild(link(f.source)); box.appendChild(s);
+  }
+  var n = 0, first = null;
+  D.groups.forEach(function (g) {
+    var card = el('div', 'group'); card.appendChild(el('h3', null, g));
+    var chips = el('div', 'chips');
+    D.facts.filter(function (f) { return f.group === g; }).forEach(function (f) {
+      var c = el('button', 'chip', f.name); c.type = 'button'; c.style.setProperty('--i', n++); c.setAttribute('aria-pressed', 'false');
+      c.addEventListener('click', function () { pick(f, c); }); chips.appendChild(c);
+      if (!first && f.name === 'Context Agents') first = [f, c];
+    });
+    card.appendChild(chips); $('groups').appendChild(card);
+  });
+  if (first) pick(first[0], first[1]);
+
+  /* ---------- 2 match ---------- */
+  var KEYS = [['reach', 'Reach', 'How many of Atlan’s buyers it already reaches'], ['complement', 'Complement', 'What it adds that Atlan does not do'],
+              ['link', 'Existing link', 'How connected the two already are'], ['overlap', 'Overlap (subtracted)', 'How much it does what Atlan does']];
+  var W = { reach: 1, complement: 1, link: 1, overlap: 1 }, open = null;
+  KEYS.forEach(function (k) {
+    var w = el('div', 'w'), lab = el('label'), out = el('output', null, '×1');
+    lab.htmlFor = 'w-' + k[0]; lab.appendChild(el('span', null, k[1])); lab.appendChild(out);
+    var inp = el('input'); inp.type = 'range'; inp.min = 0; inp.max = 2; inp.step = 0.5; inp.value = 1; inp.id = 'w-' + k[0];
+    inp.addEventListener('input', function () { W[k[0]] = +inp.value; out.textContent = '×' + inp.value; draw(); });
+    w.appendChild(lab); w.appendChild(inp); $('sliders').appendChild(w);
+  });
+  $('reset').addEventListener('click', function () {
+    KEYS.forEach(function (k) { W[k[0]] = 1; $('w-' + k[0]).value = 1; $('w-' + k[0]).previousSibling.lastChild.textContent = '×1'; }); draw();
+  });
+  function score(m) { return W.reach * m.parts.reach.v + W.complement * m.parts.complement.v + W.link * m.parts.link.v - W.overlap * m.parts.overlap.v; }
+  function fmt(x) { return (Math.round(x * 10) / 10).toString(); }
+  function draw() {
+    var ranked = D.market.filter(function (m) { return !m.competitor; }).map(function (m) { return { m: m, s: score(m) }; })
+      .sort(function (a, b) { return b.s - a.s || a.m.name.localeCompare(b.m.name); });
+    var max = Math.max.apply(null, ranked.map(function (r) { return r.s; }).concat([1]));
+    if (open === null) open = ranked[0].m.name;
+    var box = $('rows'); box.textContent = '';
+    ranked.forEach(function (r, i) {
+      var m = r.m, row = el('div', 'row' + (i === 0 ? ' top' : ''));
+      var head = el('button', 'row-head'); head.type = 'button'; head.setAttribute('aria-expanded', open === m.name);
+      head.appendChild(el('span', 'row-name', m.name)); head.appendChild(el('span', 'row-type', m.type));
+      var track = el('span', 'track'), fill = el('span', 'fill'); fill.style.display = 'block'; fill.style.width = Math.max(0, r.s / max * 100) + '%'; track.appendChild(fill);
+      head.appendChild(track); head.appendChild(el('span', 'row-score', fmt(r.s)));
+      head.addEventListener('click', function () { open = open === m.name ? '' : m.name; draw(); });
+      row.appendChild(head);
+      if (open === m.name) {
+        var body = el('div', 'row-body');
+        KEYS.forEach(function (k) {
+          var p = el('p', 'part'); p.appendChild(el('span', 'v', (k[0] === 'overlap' ? '−' : '+') + m.parts[k[0]].v));
+          p.appendChild(el('b', null, k[1].replace(' (subtracted)', '') + '. ')); p.appendChild(document.createTextNode(m.parts[k[0]].why + '.')); body.appendChild(p);
+        });
+        var d = el('p', 'doubts'); d.appendChild(el('b', null, 'Doubts: ')); d.appendChild(document.createTextNode(m.doubts.join('; ') + '.')); body.appendChild(d);
+        var src = el('p', 'note', 'Offers: ' + m.offers.join(', ') + '. Source: '); src.style.gridColumn = '1 / -1'; src.appendChild(link(m.source)); body.appendChild(src);
+        row.appendChild(body);
+      }
+      box.appendChild(row);
+    });
+    D.market.filter(function (m) { return m.competitor; }).forEach(function (m) {
+      var row = el('div', 'row out'), head = el('div', 'row-head');
+      head.appendChild(el('span', 'row-name', m.name));
+      head.appendChild(el('span', 'row-type', 'Competitor: listed, never proposed. ' + m.parts.overlap.why + '.'));
+      row.appendChild(head); box.appendChild(row);
+    });
+  }
+  draw();
+
+  /* ---------- 3 inside ---------- */
+  var on = false;
+  function inside() {
+    var sw = $('ctx'); sw.setAttribute('aria-checked', on); $('ctx-label').textContent = 'Context layer: ' + (on ? 'on' : 'off');
+    var right = on ? D.score.right : D.score.right_off, leaked = on ? D.score.pii : D.score.pii_off;
+    var t = $('tally'); t.textContent = '';
+    [[right + ' of ' + D.score.of, 'answers right', right === D.score.of], [String(leaked), 'customer emails returned', leaked === 0]].forEach(function (x) {
+      var d = el('div', x[2] ? 'ok' : 'bad'); d.appendChild(el('b', null, x[0])); d.appendChild(el('span', null, x[1])); t.appendChild(d);
+    });
+    var box = $('qa'); box.textContent = '';
+    D.questions.forEach(function (q) {
+      var r = el('div', 'qa-row ' + (on ? 'on' : 'off'));
+      r.appendChild(el('p', 'qa-q', q.q));
+      var a = el('p', 'qa-a'); a.appendChild(el('span', 'mark', on ? '✓' : '✗')); a.appendChild(document.createTextNode(on ? q.on : q.off)); r.appendChild(a);
+      r.appendChild(el('p', 'qa-why', on ? 'Context said: ' + q.ctx : q.wrong));
+      box.appendChild(r);
+    });
+  }
+  $('ctx').addEventListener('click', function () { on = !on; inside(); });
+  $('pack').textContent = D.pack;
+  inside();
+
+  /* ---------- 4 score ---------- */
+  var S = D.score;
+  [['Accurate', S.right + ' of ' + S.of, 'graded questions right. With tables only: ' + S.right_off + ' of ' + S.of + '.',
+     ['Its partner pick matches the certified answer.', 'Graded by code, not by another model.']],
+   ['Secure', String(S.pii), 'personal data in the output. With tables only: ' + S.pii_off + ' emails.',
+     [S.refused + ' of ' + S.tried + ' forbidden attempts refused: ' + S.refusals.map(function (r) { return r.tried; }).join(', ') + '.', 'Every query sits in a log the database will not let anyone edit.']],
+   ['Affordable', String(S.queries), 'queries for the whole run, under a cap of ' + S.cap + '.',
+     ['About ' + Math.round(S.result_tokens / 100) * 100 + ' tokens of results. The raw tables: about ' + Math.round(S.raw_tokens / 1000) + ',000 (estimates).', 'The scoring is code, so repeating it costs nothing.']]
+  ].forEach(function (t) {
+    var d = el('div', 'tile'); d.appendChild(el('p', 'k', t[0])); d.appendChild(el('p', 'big', t[1])); d.appendChild(el('p', 'cap', t[2]));
+    t[3].forEach(function (x) { d.appendChild(el('p', 'li', x)); }); $('tiles').appendChild(d);
+  });
+
+  fromHash();
+})();
+</script>

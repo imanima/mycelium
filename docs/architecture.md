@@ -1,8 +1,9 @@
-# Architecture
+# Architecture of the market side
 
-How the market graph is built: the agents, the process, the ontology, the storage, how other agents read
-it, how it is tested and how it improves. **Most of this is design.** Section 10 says exactly what is built.
-What comes after it is in [plan.md](plan.md).
+Mycelium answers "which partner should we work with" by joining a company's own data with a map of its
+market. This document covers the market side on real companies: the agents that read public pages, the
+checks on what they propose, where it is stored and how it is tested. **Most of this is design.** Section 10
+says exactly what is built. The build order for the whole product is in [plan.md](plan.md).
 
 ## 1. What this is
 

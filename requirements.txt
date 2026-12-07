@@ -1,3 +1,5 @@
 anthropic>=0.100   # the agents
-matplotlib>=3.7    # the graph picture
+matplotlib>=3.7    # charts and the graph picture
+pandas>=2.0        # the notebooks
+jupyter>=1.0       # the notebooks
 pytest>=7.0
