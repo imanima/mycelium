@@ -1,9 +1,13 @@
 {
   "company": "Atlan",
+  "kind": "data catalog",
   "tier": "public",
   "status": "proposed: built from Atlan's public pages, not reviewed by Atlan",
   "retrieved": "2026-12-06",
-  "positioning": {"text": "The Context Layer for AI", "source": "https://atlan.com/"},
+  "positioning": {
+    "text": "The Context Layer for AI",
+    "source": "https://atlan.com/"
+  },
   "facts": [
     {"class": "Product", "name": "Enterprise Data Graph", "says": "pulls context across the data estate into one living graph", "source": "https://atlan.com/", "quote": "pull context across your data estate into one living graph"},
     {"class": "Product", "name": "Context Agents", "says": "AI teammates that write and maintain documentation", "source": "https://atlan.com/context-agents/", "quote": "AI teammates that write, maintain, and continuously evolve the documentation"},
@@ -13,40 +17,34 @@
     {"class": "Product", "name": "Data Marketplace", "says": "business context for people", "source": "https://atlan.com/", "quote": "Give humans the context they need to understand your business."},
     {"class": "Product", "name": "Trident", "says": "a shared context workspace for humans and agents", "source": "https://atlan.com/", "quote": "The shared context workspace for humans and agents."},
     {"class": "Product", "name": "App Framework", "says": "an open-source SDK to build connectors and apps", "source": "https://atlan.com/connectors/", "quote": "Build your own connectors and apps on Atlan."},
-
     {"class": "Capability", "name": "catalog and lineage", "of": "Enterprise Data Graph", "source": "https://atlan.com/"},
     {"class": "Capability", "name": "glossary and metrics", "of": "Context Agents", "source": "https://atlan.com/context-agents/"},
     {"class": "Capability", "name": "AI-written documentation", "of": "Context Agents", "source": "https://atlan.com/context-agents/"},
     {"class": "Capability", "name": "context testing and tracing", "of": "Context Engineering Studio", "source": "https://atlan.com/context-engineering-studio/", "quote": "Auto-generate tests"},
     {"class": "Capability", "name": "context delivery to agents", "of": "Atlan MCP server", "source": "https://atlan.com/"},
-
     {"class": "Need", "name": "missing business context", "source": "https://atlan.com/", "quote": "Enterprise AI fails not because of the model, but because of missing context."},
     {"class": "Need", "name": "governance and compliance", "source": "https://atlan.com/", "quote": "agents hallucinate, misclassify sensitive records"},
     {"class": "Need", "name": "traceability", "source": "https://atlan.com/", "quote": "Every AI output is traceable."},
     {"class": "Need", "name": "documentation gaps", "source": "https://atlan.com/context-agents/", "quote": "Documentation has been an unsolved problem for years."},
-    {"class": "Need", "name": "conflicting metric definitions", "source": "https://atlan.com/context-engineering-studio/", "quote": "Finance's 'revenue' and Sales' 'revenue' can both be correct."},
+    {"class": "Need", "name": "conflicting metric definitions", "source": "https://atlan.com/context-engineering-studio/", "quote": "Finance's \"revenue\" and Sales' \"revenue\" can both be correct."},
     {"class": "Need", "name": "context scattered across tools", "source": "https://atlan.com/context-engineering-studio/", "quote": "Context is scattered across every tool."},
     {"class": "Need", "name": "vendor lock-in", "source": "https://atlan.com/", "quote": "never be locked into a single vendor's representation"},
-
     {"class": "Buyer", "name": "AI leaders", "source": "https://atlan.com/"},
     {"class": "Buyer", "name": "AI platform teams", "source": "https://atlan.com/"},
     {"class": "Buyer", "name": "data engineers", "source": "https://atlan.com/", "quote": "Data engineers automate lineage and discovery."},
     {"class": "Buyer", "name": "governance teams", "source": "https://atlan.com/"},
-
     {"class": "Segment", "name": "Finance", "source": "https://atlan.com/customers/"},
     {"class": "Segment", "name": "Technology", "source": "https://atlan.com/customers/"},
     {"class": "Segment", "name": "Manufacturing", "source": "https://atlan.com/customers/"},
     {"class": "Segment", "name": "Media", "source": "https://atlan.com/customers/"},
     {"class": "Segment", "name": "Healthcare", "source": "https://atlan.com/customers/"},
     {"class": "Segment", "name": "Retail", "source": "https://atlan.com/customers/"},
-
     {"class": "Integration", "name": "Snowflake", "kind": "warehouse", "source": "https://atlan.com/connectors/"},
     {"class": "Integration", "name": "Databricks", "kind": "lakehouse", "source": "https://atlan.com/connectors/"},
     {"class": "Integration", "name": "dbt", "kind": "pipeline", "source": "https://atlan.com/connectors/"},
     {"class": "Integration", "name": "Tableau", "kind": "BI", "source": "https://atlan.com/connectors/"},
     {"class": "Integration", "name": "Power BI", "kind": "BI", "source": "https://atlan.com/connectors/"},
     {"class": "Integration", "name": "Glean", "kind": "agent platform", "source": "https://claude.ai/artifact/GvNzzVbRAeK988rWqzQaWB", "quote": "Atlan already delivers context into Glean over MCP"},
-
     {"class": "Partner", "name": "Snowflake", "kind": "technology", "source": "https://atlan.com/partners/", "quote": "validated as a Snowflake Ready Technology Partner"},
     {"class": "Partner", "name": "Databricks", "kind": "technology", "source": "https://atlan.com/partners/"},
     {"class": "Partner", "name": "AWS", "kind": "technology", "source": "https://atlan.com/partners/", "quote": "an AWS Advanced Technology Partner and an AWS Marketplace Seller"},
@@ -54,7 +52,6 @@
     {"class": "Partner", "name": "Accenture", "kind": "services", "source": "https://atlan.com/partners/"},
     {"class": "Partner", "name": "Deloitte", "kind": "services", "source": "https://atlan.com/partners/"},
     {"class": "Partner", "name": "EY", "kind": "services", "source": "https://atlan.com/partners/"},
-
     {"class": "Customer", "name": "Nasdaq", "segment": "Finance", "source": "https://atlan.com/customers/"},
     {"class": "Customer", "name": "Mastercard", "segment": "Finance", "source": "https://atlan.com/customers/"},
     {"class": "Customer", "name": "Autodesk", "segment": "Technology", "source": "https://atlan.com/customers/"},
