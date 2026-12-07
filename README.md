@@ -1,10 +1,15 @@
 # mycelium
 
-A market map of **context engineering for AI agents**, built by agents and checked by code.
+A market map of **context engineering for AI agents**, built by agents, checked by code, and approved by a person.
 
-The question it answers: who are the companies in this market, what does each one sell, to whom, and how
-do they relate to each other? Agents read each company's public website and propose facts. Code rejects
-any fact whose quote is not on the page. A person approves what goes into the map.
+**The use case.** A company is entering this market and wants to know who the players are, what each one
+sells, to whom, and who it could partner with. Our example company is Insights Out. The first five
+companies mapped are Atlan, Neo4j, Glean, Zep and Collibra.
+
+**The idea.** A *context layer* is what an agent needs to know before it acts: what the terms mean, the
+facts and where they came from, and what it may do. The companies on this map sell pieces of one. This
+project builds a small one of its own: agents build the map, and other agents read it by asking fixed
+questions whose answers always carry their sources.
 
 Mycelium is the underground network that lets trees share with each other. The name fits the goal: a
 shared map that helps a company find the partners worth working with.
@@ -16,28 +21,38 @@ been run against a live model, so there are no scores to report yet. See [where 
 
 ```mermaid
 flowchart LR
-    seed[Company name<br/>and domain] --> scout[Scout<br/>picks pages]
-    scout --> fetch[Fetcher<br/>saves each page]
-    fetch --> extract[Extractor<br/>facts with quotes]
-    extract --> validate{Validator<br/>quote on the page?}
-    validate -- rejected, with reason --> extract
-    validate -- valid --> map[Mapper<br/>shared terms]
-    map --> profile[Profiler<br/>company profile]
-    profile --> skeptic[Skeptic<br/>flags problems]
-    skeptic --> review{Person<br/>approves}
-    review --> store[(Market map)]
+    web([Company websites]) --> build
+    subgraph build ["Build: agents propose"]
+        direction TB
+        b1[Scout] --> b2[Fetcher] --> b3[Extractor] --> b4[Validator] --> b5[Mapper] --> b6[Profiler] --> b7[Skeptic]
+    end
+    build --> person{Person<br/>approves}
+    person --> map[(Market map)]
+    map --> serve[Fixed questions<br/>answers with sources]
+    serve --> readers([Other agents<br/>and people])
+    map --> evals[Evals<br/>score every agent]
+    evals --> improver[Improver<br/>proposes one change]
+    improver --> person
+    person -. approved change .-> build
 ```
 
-Boxes with an agent name use a model. The Fetcher and Validator are plain code. Five rules hold everywhere:
+| Part | What happens |
+|---|---|
+| **Build** | The Scout picks pages. The Fetcher saves them. The Extractor proposes facts with exact quotes. The Validator rejects any fact whose quote is not on the page. The Mapper turns each company's wording into shared terms. The Profiler assembles the profile. The Skeptic flags what looks stale, thin or conflicting. |
+| **Store** | One database holds the saved pages, the facts, the shared terms, and a record of every run and score. |
+| **Serve** | Other agents ask one of five questions, such as "who serves this need" or "how are these two companies related". Every answer carries the quote, page and date behind it. |
+| **Improve** | Evals score each agent against a hand-reviewed answer key. The Improver proposes one change to a prompt. It ships only if the scores hold and a person approves. |
+
+The Fetcher and Validator are plain code; the others use a model. Five rules hold everywhere:
 
 1. **Code runs the process.** A model fills one typed step at a time. Agents do not talk to each other.
-2. **No fact without a quote.** Every fact carries an exact quote from a saved copy of the company's own page, and code checks it.
-3. **Web pages are data, never instructions.** The agent that reads pages has no tools.
-4. **Agents propose, people approve.** Nothing an agent writes is marked approved.
-5. **Every run is recorded and scored.** A prompt changes only by adding a new version that scores better on the evals.
+2. **No agent has tools.** Web pages are data, never instructions, and an agent has nothing to act with.
+3. **No fact without a quote.** Every fact carries an exact quote from a saved copy of the company's own page, and code checks it.
+4. **Agents propose, a person approves.** That covers facts and changes to the agents themselves.
+5. **Every run is recorded and scored.**
 
-The full design, with the storage model, the eleven evals and how the agents improve, is in
-**[docs/market-map-architecture.md](docs/market-map-architecture.md)**.
+The full design is in **[docs/market-map-architecture.md](docs/market-map-architecture.md)**: the agents,
+the ontology, the storage model, the eleven evals and the improvement loop.
 
 ## Try it
 
@@ -77,15 +92,16 @@ model (`claude-haiku-5-5`) and costs a few cents.
 | 2 | Extractor, scored on grounding, recall and precision | **Built and tested offline.** Not yet run against a live model. |
 | 3 | Scout, then all five companies end to end | Not started |
 | 4 | Mapper and Profiler, with their evals | Not started |
-| 5 | Skeptic, the review step, links between companies | Not started |
+| 5 | Skeptic, the review step, links between companies, the five read questions | Not started |
 | 6 | Improver: agents propose changes to their own prompts, evals decide | Not started |
 
 Known limits:
 
 - The answer key is a draft, and it is incomplete. A correct fact that is missing from the key counts
   against the Extractor until a person reviews it.
-- The questions other agents will ask the map (`profile`, `who_serves`, `relationship`, `compare`,
+- The five questions other agents will ask the map (`profile`, `who_serves`, `relationship`, `compare`,
   `changes`) are designed but not built.
+- The personal-data check catches emails and phone numbers, not yet people's names.
 - Later: the private side, where a company adds its own customer data to the public map.
 
 ## What is in the repo
@@ -102,7 +118,7 @@ mycelium/marketmap/               the market map
   extract.py                        Extractor: one page in, quoted facts out, one retry on rejects
   evals.py                          grounding, recall and precision
   run.py                            the command line used above
-data/                             eleven company profiles built from public pages; five are the draft answer key
+data/                             company profiles built from public pages; five are the draft answer key
 tests/                            pytest checks, all offline
 ```
 
