@@ -31,7 +31,7 @@ Every agent run passes the same six checkpoints.
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q          # 7 checks: traps, guardrails, audit log, budgets
+python -m pytest -q          # 8 checks: traps, guardrails, audit log, budgets, loader
 jupyter lab notebooks/
 ```
 
@@ -49,15 +49,20 @@ mycelium/
   context.py    stand-in for Atlan: glossary, certified metrics, PII tags, a small market map
   guard.py      scope, guarded SQL, PII scan, budgets, insert-only audit log
   agents.py     the five showcase questions; scripted and live Analyst; code grading
+  load.py       writes the synthetic company as SQL for the demo schema
 notebooks/      the three demo notebooks, with outputs
-sql/            Supabase schemas and ops tables (step 1 of the build)
+sql/            Supabase schemas, ops tables and the demo schema
 docs/diagrams/  the three diagrams; edit build.py and run it to redraw them
 tests/          pytest checks
 ```
 
 ## Roadmap
 
-1. Load the synthetic company into a `demo` schema on a Supabase branch (`sql/001_schemas.sql`).
+1. Load the synthetic company into a `demo` schema on a Supabase branch:
+   ```bash
+   psql "$DATABASE_URL" -f sql/001_schemas.sql -f sql/002_demo.sql
+   python -m mycelium.load | psql "$DATABASE_URL"
+   ```
 2. Move the guardrails into Supabase: ask functions, row-level security, `ops.audit_log`.
 3. Catalog the `demo` schema in Atlan and swap `context.lookup()` for Atlan's MCP server.
 4. Run the 20-question eval with and without Atlan and publish the scorecard.

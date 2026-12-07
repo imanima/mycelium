@@ -5,7 +5,7 @@ import pathlib
 import pytest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-from mycelium import agents, context, guard, synth  # noqa: E402
+from mycelium import agents, context, guard, load, synth  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -57,3 +57,12 @@ def test_budget_stops_the_run(con):
     g.query("SELECT COUNT(*) FROM s_accounts")
     with pytest.raises(guard.BudgetExceeded):
         g.query("SELECT COUNT(*) FROM s_purchases")
+
+
+def test_load_writes_every_row_once():
+    import io
+    buf = io.StringIO()
+    load.dump(buf)
+    blocks = buf.getvalue().split("copy demo.")[1:]
+    rows = {b.split(" ", 1)[0]: b.split("\n\\.\n")[0].count("\n") for b in blocks}
+    assert rows == synth.counts(synth.build())
