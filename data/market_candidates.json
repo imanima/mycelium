@@ -1,0 +1,87 @@
+{
+  "home": "Atlan",
+  "question": "Which partner would bring Atlan the most new customers, and why?",
+  "status": "proposed: facts from the Context Layer Market Map sheet (rows not yet approved); scores are analyst inputs for review",
+  "sheet": "https://claude.ai/artifact/GvNzzVbRAeK988rWqzQaWB",
+  "scale": "each input 0 to 3; reach = how many of Atlan's buyers the partner already reaches; complement = how much it adds that Atlan does not do; link = how connected the two already are; overlap = how much it does what Atlan does",
+  "candidates": [
+    {
+      "name": "Glean", "relationship": "Partner and competitor",
+      "offers": ["Enterprise Graph", "Glean Agents", "Glean Protect", "AI gateway"],
+      "addresses": ["context scattered across tools", "governance and compliance"],
+      "reach": 2, "reach_why": "Enterprise search and agents used by employees across the company; $200M ARR reported (Futurum, Apr 2026)",
+      "complement": 2, "complement_why": "Graph of documents, people and projects; Atlan covers structured data",
+      "link": 2, "link_why": "Atlan already delivers context into Glean over MCP",
+      "overlap": 1, "overlap_why": "The two meet at 'enterprise context'",
+      "match_type": "joint solution",
+      "source": "https://www.glean.com/enterprise-context/enterprise-graph"
+    },
+    {
+      "name": "Snowflake", "relationship": "Partner and competitor",
+      "offers": ["Horizon Context", "Semantic Views", "Universal Search", "OpenLineage API"],
+      "addresses": ["missing business context", "conflicting metric definitions", "governance and compliance"],
+      "reach": 3, "reach_why": "Atlan launched Context Agents at Snowflake Summit; Snowflake's customers are Atlan's buyers",
+      "complement": 1, "complement_why": "Agent Identity and RBAC inside Snowflake",
+      "link": 2, "link_why": "Snowflake Ready Technology Partner; Atlan delivers context into Snowflake's agents",
+      "overlap": 2, "overlap_why": "Horizon Context is Snowflake's own governed context layer",
+      "match_type": "product meets distribution",
+      "source": "https://www.snowflake.com/en/blog/horizon-context-governed-context/"
+    },
+    {
+      "name": "Databricks", "relationship": "Partner and competitor",
+      "offers": ["Unity Catalog", "Semantics (Glossary, Domains)", "Metrics", "Genie Ontology"],
+      "addresses": ["missing business context", "conflicting metric definitions", "governance and compliance"],
+      "reach": 3, "reach_why": "14,000+ organizations on Unity Catalog",
+      "complement": 1, "complement_why": "Row filtering, masking and agent policies inside Databricks",
+      "link": 2, "link_why": "Featured Atlan technology partner; Atlan catalogs Databricks beside other platforms",
+      "overlap": 2, "overlap_why": "Unity Catalog now ships a glossary, governed metrics and a learned ontology",
+      "match_type": "product meets distribution",
+      "source": "https://www.databricks.com/blog/whats-new-unity-catalog-data-ai-summit-2026"
+    },
+    {
+      "name": "Graphwise", "relationship": "Possible partner",
+      "offers": ["GraphRAG", "Semantic Metadata Control Plane", "GraphDB"],
+      "addresses": ["missing business context", "traceability"],
+      "reach": 1, "reach_why": "Ontology and semantic-layer buyers, strong in regulated industries",
+      "complement": 3, "complement_why": "Deep ontology modelling and GraphRAG; complements a catalog more than it competes",
+      "link": 0, "link_why": "No partnership named on the pages read",
+      "overlap": 0, "overlap_why": "Does not sell a data catalog",
+      "match_type": "joint solution",
+      "source": "https://www.techtarget.com/searchDataManagement/news/366639196/Graphwise-aims-to-boost-AI-accuracy-with-GraphRAG-launch",
+      "vendor_claims": true
+    },
+    {
+      "name": "Neo4j", "relationship": "Partner and competitor",
+      "offers": ["Context Engine", "Business Ontology", "Aura Agent"],
+      "addresses": ["missing business context"],
+      "reach": 2, "reach_why": "Large graph database community; runs on Databricks, Snowflake and the major clouds",
+      "complement": 2, "complement_why": "Graph runtime and agent memory under a catalog",
+      "link": 0, "link_why": "No partnership named on the pages read",
+      "overlap": 2, "overlap_why": "Context Engine builds a business ontology from Databricks and Snowflake",
+      "match_type": "joint solution",
+      "source": "https://neo4j.com/press-releases/neo4j-context-engine/"
+    },
+    {
+      "name": "Collibra", "relationship": "Competitor",
+      "offers": ["AI Command Center", "MCP Server", "Maestro", "Guardian Agents"],
+      "addresses": ["governance and compliance", "traceability"],
+      "reach": 2, "reach_why": "Same governance buyers",
+      "complement": 0, "complement_why": "Catalog and governance, like Atlan",
+      "link": 0, "link_why": "None",
+      "overlap": 3, "overlap_why": "The closest like-for-like rival",
+      "match_type": "competitor",
+      "source": "https://www.collibra.com/company/newsroom/press-releases/collibra-launches-ai-command-center-to-scale-agentic-ai"
+    },
+    {
+      "name": "Salesforce", "relationship": "Competitor",
+      "offers": ["Data 360", "Informatica (MDM, catalog, lineage)", "MuleSoft Agent Fabric", "Agentforce 360"],
+      "addresses": ["governance and compliance", "missing business context"],
+      "reach": 3, "reach_why": "Very large installed base",
+      "complement": 1, "complement_why": "Master data and its own agents",
+      "link": 0, "link_why": "Atlan connects to Salesforce as a source system, not as a partner",
+      "overlap": 3, "overlap_why": "Informatica's catalog and lineage now sit inside Salesforce",
+      "match_type": "competitor",
+      "source": "https://www.salesforce.com/news/stories/informatica-empowers-ai-agent-reasoning/"
+    }
+  ]
+}
