@@ -289,18 +289,19 @@ hold over three runs and a person approves it.
 | # | Step | Status |
 |---|---|---|
 | 1 | Store, Fetcher and Validator | **Built and tested.** 57 pages saved; 224 of 247 hand-collected facts pass the Validator, 23 are rejected with reasons. |
-| 2 | Extractor, with the Grounding, Recall and Precision evals | **Built and tested offline** with a stand-in model. Never run against a live model, so there is no score. |
+| 2 | Extractor, with the Grounding, Recall and Precision evals | **Built, tested, and run once** on Zep: 244 of 244 quotes on the page, 27 of 33 hand-collected facts found. Cost not measured. See [results.md](results.md). |
 | 3 | Scout, then all five companies end to end | Not started |
 | 4 | Mapper and Profiler, with their evals | Not started |
 | 5 | Skeptic, the review step, the Linker and the five read questions | Not started |
 | 6 | Improver, with one full improvement cycle shown | Not started |
 
-Also built: a picture of what the five companies share, drawn from the checked facts (`run graph`).
+Also built: the pictures in the README, drawn from the data and the code (`python docs/story/build.py`).
 
 Known limits today:
 
-- **No agent has produced a fact yet.** Every fact in the store was collected by hand from the companies'
-  pages and then checked by the Validator. Those facts are the draft answer key.
+- **One agent has run once.** The 247 facts in `data/` were collected by hand from the companies' pages and
+  then checked by the Validator; those are the draft answer key. The Extractor has read one company, and
+  nobody has reviewed the facts it proposed.
 - The answer key is a draft. Its 23 rejected facts need a person to fix or drop them, and it is not
   complete, so Precision is a floor: a correct fact missing from the key counts against the Extractor until reviewed.
 - The eval matcher is rough: same class, and a shared quote or mostly shared name words. Once the Mapper

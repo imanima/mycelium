@@ -1,0 +1,92 @@
+{
+ "run": "extractor-v1-20261207T000536",
+ "date": "2026-12-07",
+ "agent": "extractor",
+ "prompt_version": 1,
+ "company": "Zep",
+ "pages": 8,
+ "model": "claude-haiku-5-5, called through Claude Code, not the API",
+ "cost_measured": false,
+ "proposed": 244,
+ "distinct": 174,
+ "valid_first_attempt": 244,
+ "key_facts": 33,
+ "key_found": 27,
+ "not_in_key": 184,
+ "precision_floor": 0.246,
+ "by_class": [
+  {
+   "class": "Need",
+   "key": 8,
+   "found": 4
+  },
+  {
+   "class": "Integration",
+   "key": 8,
+   "found": 8
+  },
+  {
+   "class": "Capability",
+   "key": 6,
+   "found": 6
+  },
+  {
+   "class": "Product",
+   "key": 5,
+   "found": 4
+  },
+  {
+   "class": "Buyer",
+   "key": 3,
+   "found": 2
+  },
+  {
+   "class": "Segment",
+   "key": 3,
+   "found": 3
+  }
+ ],
+ "missed": [
+  [
+   "Product",
+   "Zep SDKs and MCP"
+  ],
+  [
+   "Need",
+   "governance and compliance"
+  ],
+  [
+   "Need",
+   "traceability"
+  ],
+  [
+   "Need",
+   "outdated facts"
+  ],
+  [
+   "Need",
+   "rising AI token costs"
+  ],
+  [
+   "Buyer",
+   "venture-backed startups"
+  ]
+ ],
+ "proposed_by_class": {
+  "Capability": 56,
+  "Claim": 36,
+  "Product": 31,
+  "Integration": 29,
+  "Segment": 15,
+  "Need": 14,
+  "Plan": 13,
+  "Event": 12,
+  "Category": 10,
+  "Company": 9,
+  "Channel": 9,
+  "Price": 4,
+  "Buyer": 3,
+  "Before": 2,
+  "After": 1
+ }
+}

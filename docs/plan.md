@@ -7,7 +7,7 @@ introduce, pilot, learn.** This page says what exists for each step and what to 
 
 | Step | What exists | What is missing |
 |---|---|---|
-| Model your company | Hand-collected public facts for five companies; Fetcher, Validator, Extractor (never run live) | Profiler, Mapper, and a screen where the owner approves, corrects, merges or removes facts |
+| Model your company | Hand-collected public facts for five companies; Fetcher, Validator, Extractor (run once, on Zep) | Profiler, Mapper, and a screen where the owner approves, corrects, merges or removes facts |
 | Find candidates | A scripted run on the invented company | Scout; real candidates for a real company |
 | Qualify | Matcher and Skeptic as code, on the invented company and on Atlan | The same over reviewed facts for a real company; the match card |
 | Introduce | Nothing | Consent per field, the Introducer, the sending step |
