@@ -80,3 +80,24 @@ def test_extractor_is_scored_against_the_key_and_retries_once(tmp_path):
     assert (r["grounding"], r["recall"], r["precision"]) == (0.667, 0.667, 0.667)
     assert r["missed"] == [("Need", "forgetful agents")] and r["not in key"] == [("Claim", "used in production")]
     assert r["tokens"] == 150 and con.execute("SELECT outcome FROM runs").fetchone()[0] == "ok"
+
+
+def test_shared_links_come_only_from_valid_facts(con):
+    from mycelium.marketmap import graph
+    for company in ("Acme", "Bolt"):
+        store.add_company(con, company, company.lower() + ".test")
+    rows = [("Acme", "Partner", "Cloudly", "valid"), ("Bolt", "Integration", "cloudly", "valid"),
+            ("Acme", "Integration", "Solo", "valid"), ("Bolt", "Partner", "Ghost", "rejected"),
+            ("Acme", "Partner", "Ghost", "valid"), ("Acme", "Integration", "Bolt", "valid")]
+    con.executemany("INSERT INTO observations (company, class, name, status) VALUES (?,?,?,?)", rows)
+    g = graph.shared_links(con)
+    assert g["shared"] == {"Cloudly": [("Acme", "Partner"), ("Bolt", "Integration")]}
+    assert g["direct"] == [("Acme", "Bolt")]
+
+
+def test_every_hand_collected_fact_has_a_source_and_no_personal_data():
+    import json
+    for path in sorted((pathlib.Path(__file__).resolve().parents[1] / "data").glob("*_company.json")):
+        for fact in json.loads(path.read_text())["facts"]:
+            assert fact["source"].startswith("https://"), (path.name, fact["name"])
+            assert not validate.EMAIL.search(json.dumps(fact)) and not validate.PHONE.search(json.dumps(fact)), fact

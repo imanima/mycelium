@@ -1,1 +1,1 @@
-"""The market map: agents build it, code checks it, a person approves it. See docs/market-map-architecture.md."""
+"""The market graph: agents propose facts, code checks them, a person approves. See docs/architecture.md."""

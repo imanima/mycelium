@@ -1,38 +1,26 @@
-# Part 1. Market map: architecture
+# Architecture
 
-This is the first of three design documents. Part 2 is [the market knowledge graph](market-knowledge-graph.md);
-part 3 is [a company's own graph](internal-knowledge-graph.md). Both build on the rules, ontology and store defined here.
-
-This document defines the system: what it is for, the agents that build it, where the result is stored,
-how other agents read it, how it is tested, and how it improves. Section 10 says what is built today.
+How the market graph is built: the agents, the process, the ontology, the storage, how other agents read
+it, how it is tested and how it improves. **Most of this is design.** Section 10 says exactly what is built.
+What comes after it is in [plan.md](plan.md).
 
 ## 1. What this is
 
-**The use case.** A company is entering the market for context engineering for AI agents. Before it picks
-partners it needs a map of that market: who the players are, what each one sells, to whom, and how they
-relate. Our example company is Insights Out. The first five companies mapped are Atlan, Neo4j, Glean, Zep
-and Collibra.
+**The use case.** A company is looking at the market for context engineering for AI agents. Before it picks
+partners it needs to know who the players are, what each one sells, to whom, and how they relate. The first
+five companies are Atlan, Neo4j, Glean, Zep and Collibra.
 
 **Two words used throughout.**
 
 - A **context layer** is what an agent needs to know before it acts: what the terms mean, the facts and
-  where they came from, and what it may and may not do. The companies on this map sell pieces of one.
-- The **market map** is one reviewed profile per company, plus the links between companies.
+  where they came from, and what it may and may not do. The companies in this market sell pieces of one.
+- The **market graph** is one reviewed profile per company, plus the links between companies.
 
-**The idea.** The market map is itself a small context layer. Agents build it, and other agents read it.
+**The idea.** The market graph is itself a small context layer. Agents build it, and other agents read it.
 A reading agent never gets raw web pages or database tables. It asks one of a few fixed questions and
-gets an answer in which every fact carries its source. So the project is both a map *of* the context-layer
-market and a worked example of how to build one.
+gets an answer in which every fact carries its source.
 
-**Scope now:** public information only, five companies, one local SQLite file.
-
-**Part 2, designed and not built:** one knowledge graph of every company and product in the market, with
-overlaps between them. This five-company map is its first slice. See
-[market-knowledge-graph.md](market-knowledge-graph.md).
-
-**Part 3, designed and not built:** a company scans its own tables and context to build a knowledge graph
-of its products and offerings, joined to the market graph by shared terms. See
-[internal-knowledge-graph.md](internal-knowledge-graph.md).
+**Scope:** public information only, five companies, one local SQLite file.
 
 ## 2. The system at a glance
 
@@ -44,7 +32,7 @@ flowchart LR
         b1[Scout] --> b2[Fetcher] --> b3[Extractor] --> b4[Validator] --> b5[Mapper] --> b6[Profiler] --> b7[Skeptic]
     end
     build --> person{Person<br/>approves}
-    person --> map[(Market map<br/>facts, terms, links,<br/>every run and score)]
+    person --> map[(Market graph<br/>facts, terms, links,<br/>every run and score)]
     map --> serve[Fixed questions<br/>answers with sources]
     serve --> readers([Other agents<br/>and people])
     map --> evals[Evals<br/>score every agent]
@@ -59,7 +47,7 @@ Four parts, and the rest of this document takes them in turn:
 |---|---|---|
 | **Build** | Agents read public pages and propose facts, mappings and profiles. Code checks them. | 4, 5, 6 |
 | **Store** | One database holds the saved pages, the facts, the shared terms, and a record of every run. | 7 |
-| **Serve** | Other agents read the map through fixed questions. | 7 |
+| **Serve** | Other agents read the graph through fixed questions. | 7 |
 | **Improve** | Evals score each agent. The Improver proposes one change. A person decides. | 8, 9 |
 
 ## 3. Design rules
@@ -84,7 +72,7 @@ A company profile is done when all of these hold:
 4. The Skeptic's flags are attached.
 5. A person has approved or corrected it.
 
-The market map is done for a set of companies when each profile is done and every link between two
+The market graph is done for a set of companies when each profile is done and every link between two
 companies (partner, integration, competitor) points to the fact that supports it.
 
 ## 5. The build process
@@ -108,7 +96,7 @@ flowchart TD
     subgraph approve [4 Approve]
         skeptic --> review{Reviewer<br/>person: approve or correct}
     end
-    review -- approved --> map[(Market map)]
+    review -- approved --> map[(Market graph)]
     review -- corrections, kept as examples --> map
     map --> linker[Linker<br/>code: partner, integration and competitor links]
     linker --> map
@@ -165,7 +153,7 @@ segments and channels are therefore mapped to shared terms. Each company's own w
 alias of a shared term, with a confidence and a review status. Shared terms are what make companies
 comparable: "who else serves this need" is a question about a shared term, not about wording.
 
-## 7. Storage, and how the map is read
+## 7. Storage, and how the graph is read
 
 One local SQLite file now. The same tables can move to Postgres later.
 
@@ -235,7 +223,7 @@ erDiagram
 | `runs`, `audit_log` | Every agent run and every action. The audit log is insert-only. |
 | `eval_results` | Every score, by agent, prompt version and company. |
 
-**How other agents read the map.** They do not query tables. They call one of five questions, and every
+**How other agents read the graph.** They do not query tables. They call one of five questions, and every
 answer carries its sources:
 
 | Question | Returns |
@@ -299,17 +287,19 @@ hold over three runs and a person approves it.
 
 | # | Step | Status |
 |---|---|---|
-| 1 | Store, Fetcher and Validator | Built and tested. 57 pages saved; 224 of 247 draft-key facts valid, 23 rejected with reasons. |
-| 2 | Extractor, with the Grounding, Recall and Precision evals | Built and tested offline with a stand-in model. Not yet run against a live model, so there is no baseline score. |
+| 1 | Store, Fetcher and Validator | **Built and tested.** 57 pages saved; 224 of 247 hand-collected facts pass the Validator, 23 are rejected with reasons. |
+| 2 | Extractor, with the Grounding, Recall and Precision evals | **Built and tested offline** with a stand-in model. Never run against a live model, so there is no score. |
 | 3 | Scout, then all five companies end to end | Not started |
 | 4 | Mapper and Profiler, with their evals | Not started |
 | 5 | Skeptic, the review step, the Linker and the five read questions | Not started |
 | 6 | Improver, with one full improvement cycle shown | Not started |
-| 7–11 | Part 2, the market knowledge graph: unprofiled companies as nodes, Resolver, overlaps, growth | Designed in [market-knowledge-graph.md](market-knowledge-graph.md) |
-| 12–15 | Part 3, a company's own graph: Scanner, Describer, Builder, Reconciler | Designed in [internal-knowledge-graph.md](internal-knowledge-graph.md) |
+
+Also built: a picture of what the five companies share, drawn from the checked facts (`run graph`).
 
 Known limits today:
 
+- **No agent has produced a fact yet.** Every fact in the store was collected by hand from the companies'
+  pages and then checked by the Validator. Those facts are the draft answer key.
 - The answer key is a draft. Its 23 rejected facts need a person to fix or drop them, and it is not
   complete, so Precision is a floor: a correct fact missing from the key counts against the Extractor until reviewed.
 - The eval matcher is rough: same class, and a shared quote or mostly shared name words. Once the Mapper
@@ -325,6 +315,7 @@ Known limits today:
 pip install -r requirements.txt
 python -m pytest -q                                # offline; no key, no network
 python -m mycelium.marketmap.run key               # fetches the source pages and loads the draft key into marketmap.db
+python -m mycelium.marketmap.run graph             # draws docs/shared-links.png from the checked facts
 python -m mycelium.marketmap.run extract Zep       # needs ANTHROPIC_API_KEY in .env at the repo root
 ```
 
@@ -340,5 +331,6 @@ company's pages costs a few cents and is recorded in `runs`.
 | `mycelium/marketmap/model.py` | Model adapter: every agent calls `ask(model, system, user, schema)` |
 | `mycelium/marketmap/extract.py` | Extractor and its versioned prompt |
 | `mycelium/marketmap/evals.py` | Extractor evals |
+| `mycelium/marketmap/graph.py` | The shared-links picture |
 | `mycelium/marketmap/run.py` | Command line |
-| `tests/test_marketmap.py` | Four offline tests |
+| `tests/test_marketmap.py` | Offline tests |
