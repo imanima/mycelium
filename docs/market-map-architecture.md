@@ -21,8 +21,11 @@ A reading agent never gets raw web pages or database tables. It asks one of a fe
 gets an answer in which every fact carries its source. So the project is both a map *of* the context-layer
 market and a worked example of how to build one.
 
-**Scope now:** public information only, five companies, one local SQLite file. Adding a company's own
-private data (its customers) to the public map comes later and is not designed here.
+**Scope now:** public information only, five companies, one local SQLite file.
+
+**Next:** the internal side, where a company scans its own tables and context to build a knowledge graph of
+its products and offerings, joined to this map by shared terms. It is designed in
+[internal-knowledge-graph.md](internal-knowledge-graph.md) and not built.
 
 ## 2. The system at a glance
 
@@ -295,6 +298,7 @@ hold over three runs and a person approves it.
 | 4 | Mapper and Profiler, with their evals | Not started |
 | 5 | Skeptic, the review step, the Linker and the five read questions | Not started |
 | 6 | Improver, with one full improvement cycle shown | Not started |
+| 7–10 | The internal side: Scanner, Describer, Builder, Reconciler | Designed in [internal-knowledge-graph.md](internal-knowledge-graph.md), not started |
 
 Known limits today:
 

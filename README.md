@@ -54,6 +54,12 @@ The Fetcher and Validator are plain code; the others use a model. Five rules hol
 The full design is in **[docs/market-map-architecture.md](docs/market-map-architecture.md)**: the agents,
 the ontology, the storage model, the eleven evals and the improvement loop.
 
+**What comes after the public map.** The map knows what companies say on their websites. The next part,
+designed in **[docs/internal-knowledge-graph.md](docs/internal-knowledge-graph.md)**, lets one company scan
+its own tables and context to build a knowledge graph of what it actually sells and to whom. The same rules
+apply, with one change: instead of a quote from a page, every fact carries a query that code can re-run.
+The two sides join through shared terms, which is what answers "who should we partner with".
+
 ## Try it
 
 Needs Python 3.9 or later.
@@ -94,6 +100,7 @@ model (`claude-haiku-5-5`) and costs a few cents.
 | 4 | Mapper and Profiler, with their evals | Not started |
 | 5 | Skeptic, the review step, links between companies, the five read questions | Not started |
 | 6 | Improver: agents propose changes to their own prompts, evals decide | Not started |
+| 7–10 | The internal side: scan a company's own tables and context, build a knowledge graph of its products and offerings, join it to the map | Designed, not started |
 
 Known limits:
 
@@ -102,12 +109,12 @@ Known limits:
 - The five questions other agents will ask the map (`profile`, `who_serves`, `relationship`, `compare`,
   `changes`) are designed but not built.
 - The personal-data check catches emails and phone numbers, not yet people's names.
-- Later: the private side, where a company adds its own customer data to the public map.
 
 ## What is in the repo
 
 ```
 docs/market-map-architecture.md   the design: agents, process, storage, evals, improvement loop
+docs/internal-knowledge-graph.md  the design of the internal side (not built)
 AGENTS.md                         rules for coding agents working in this repo
 mycelium/marketmap/               the market map
   store.py                          the SQLite tables and the insert-only audit log
