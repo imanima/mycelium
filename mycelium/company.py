@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import collections
 import json
+import math
 import pathlib
 
 DATA = pathlib.Path(__file__).resolve().parents[1] / "data"
@@ -21,6 +22,15 @@ def load_company(name: str = "atlan") -> dict:
 
 def load_market() -> dict:
     return json.loads((DATA / "market_candidates.json").read_text())
+
+
+def load_all() -> dict[str, dict]:
+    """Every company model in data/, keyed by company name."""
+    out = {}
+    for path in sorted(DATA.glob("*_company.json")):
+        c = json.loads(path.read_text())
+        out[c["company"]] = c
+    return out
 
 
 def by_class(company: dict) -> dict[str, list[dict]]:
@@ -54,7 +64,7 @@ def skeptic(candidate: dict, company: dict) -> list[str]:
     if candidate["link"] == 0:
         flags.append("no partnership on record yet")
     if not shared_needs(company, candidate):
-        flags.append("no shared need terms with Atlan")
+        flags.append(f"no shared need terms with {company['company']}")
     flags.append("market map row still Proposed, not approved")
     return flags
 
@@ -77,3 +87,72 @@ def match(company: dict, market: dict, weights: dict = WEIGHTS) -> list[dict]:
         })
     ranked = sorted([r for r in rows if r["score"] is not None], key=lambda r: -r["score"])
     return ranked + [r for r in rows if r["score"] is None]
+
+
+# ---- Matching across company models, from the ontology alone -------------------------------
+
+def needs(company: dict) -> set[str]:
+    return {f["name"] for f in company["facts"] if f["class"] == "Need"}
+
+
+def linked(a: dict, b: dict) -> bool:
+    """True if either company names the other as a partner or an integration on its own pages."""
+    def names(c):
+        return {f["name"].lower() for f in c["facts"] if f["class"] in ("Partner", "Integration")}
+    return b["company"].lower() in names(a) or a["company"].lower() in names(b)
+
+
+def rarity(companies: dict[str, dict]) -> dict[str, float]:
+    """How much a shared need says about a pair: log(N / companies naming it).
+
+    A need every company names scores 0; a need only two companies name scores high.
+    """
+    counts = collections.Counter(n for c in companies.values() for n in needs(c))
+    total = len(companies)
+    return {n: round(math.log(total / k), 2) for n, k in counts.items()}
+
+
+def pair(a: dict, b: dict, weight: dict[str, float]) -> dict:
+    """One candidate pair. Same kind + shared needs = competitor; different kind + shared needs = partner.
+
+    score = the rarity of each shared need, summed, plus 1 if either names the other on its own pages.
+    """
+    shared = sorted(needs(a) & needs(b), key=lambda n: -weight[n])
+    is_linked = linked(a, b)
+    if a.get("kind") == b.get("kind") and shared:
+        verdict = "competitor"
+    elif shared:
+        verdict = "partner"
+    else:
+        verdict = "no overlap"
+    score = round(sum(weight[n] for n in shared) + (1 if is_linked else 0), 2)
+    return {"a": a["company"], "b": b["company"], "kinds": f"{a.get('kind')} + {b.get('kind')}",
+            "shared needs": shared, "shared count": len(shared), "linked": is_linked, "verdict": verdict,
+            "score": score if verdict == "partner" else None}
+
+
+def pairs_for(home: str, companies: dict[str, dict]) -> list[dict]:
+    """Every other company, scored for `home`. Partners first by score, then competitors."""
+    weight = rarity(companies)
+    rows = [pair(companies[home], c, weight) for n, c in companies.items() if n != home]
+    order = {"partner": 0, "competitor": 1, "no overlap": 2}
+    return sorted(rows, key=lambda r: (order[r["verdict"]], -(r["score"] or 0), r["b"]))
+
+
+def evidence(company: dict, need: str) -> dict:
+    """The fact behind one need: what the company says, where, in its own words."""
+    return next(f for f in company["facts"] if f["class"] == "Need" and f["name"] == need)
+
+
+def pair_checks(row: dict, weight: dict[str, float]) -> list[str]:
+    """The Skeptic for a pair: what to check before anyone proposes it."""
+    flags = []
+    if row["verdict"] == "competitor":
+        flags.append("same kind of product: a competitor, not proposed")
+    rare = [n for n in row["shared needs"] if weight[n] >= 0.5]
+    if row["verdict"] == "partner" and not rare:
+        flags.append("shares only needs most of the market names")
+    if not row["linked"]:
+        flags.append("no link on either company's pages yet")
+    flags.append("both models still proposed, not reviewed by the companies")
+    return flags

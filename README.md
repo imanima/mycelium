@@ -9,8 +9,8 @@ with the right context and the right guardrails, so they can find the partners t
 **Status:** early. Three rings of context around one company: **the company** (what it sells, to whom,
 which needs it meets, who it works with), **its data** (what its tables mean) and **its market** (who else
 serves the same customers). Notebooks 01–03 test the data ring on a synthetic company: the same agent answers
-correctly and safely only with context. Notebook 04 builds the company ring for a real company, Atlan, from
-its public pages only, and joins it to the market. No private or personal data is used anywhere.
+correctly and safely only with context. Notebook 04 builds the company ring for ten real context-layer companies from their public
+pages only, and joins them through shared need terms to find partners. No private or personal data is used anywhere.
 
 ## The architecture
 
@@ -33,7 +33,7 @@ Every agent run passes the same six checkpoints.
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q          # 9 checks: traps, guardrails, audit log, budgets, loader, company ontology
+python -m pytest -q          # 11 checks: traps, guardrails, audit log, budgets, loader, company models, matching
 jupyter lab notebooks/
 ```
 
@@ -42,7 +42,7 @@ jupyter lab notebooks/
 | [01 · The synthetic company](notebooks/01_synthetic_company.ipynb) | Fernleaf Software and its four traps: two meanings of customer, two `rev` columns, a renamed product, personal data in free text |
 | [02 · With and without context](notebooks/02_with_and_without_context.ipynb) | Five questions, run with the schema only and with the context layer: 0 of 5 correct vs 5 of 5, and 20 emails leaked vs none. An optional live run lets Claude write its own SQL (`ANTHROPIC_API_KEY`) |
 | [03 · Guardrails and observability](notebooks/03_guardrails_and_observability.ipynb) | Product scope, the PII policy, read-only access, budgets, the insert-only audit log, and a three-runs-in-a-row eval |
-| [04 · A company as an ontology](notebooks/04_company_as_ontology.ipynb) | Context for the company, not just its tables: Atlan's ontology from its public pages (every fact sourced, marked proposed), joined to the market map to answer "which partner would bring Atlan new customers?", with code scoring and Skeptic checks |
+| [04 · Ten context-layer companies, one ontology](notebooks/04_company_as_ontology.ipynb) | Atlan, Collibra, Alation, Neo4j, Graphwise, Stardog, TigerGraph, Glean, Zep and Cognee, each modeled from its own public pages (304 quotes, each checked against the live page). Shared needs, weighted by rarity, find partners across kinds and flag competitors within one; answers for Neo4j and Atlan with evidence in both companies' words |
 
 ## What is in the repo
 
@@ -54,9 +54,11 @@ mycelium/
   agents.py     the five showcase questions; scripted and live Analyst; code grading
   load.py       writes the synthetic company as SQL for the demo schema
   db.py         Supabase when DATABASE_URL is set, a local copy otherwise
-  company.py    a company as an ontology; the partner Matcher and Skeptic
-data/           Atlan's company model (public, sourced) and the market candidates
-notebooks/      the four demo notebooks, with outputs
+  company.py    a company as an ontology; rarity-weighted Matcher and Skeptic
+  style.py      one chart style for every notebook, colorblind-safe palette
+data/           eleven company models (public, sourced) and Atlan's hand-scored market candidates
+scripts/        verify_quotes.py: checks every quote against its live source page
+notebooks/      the four demo notebooks, with outputs; build_04.py writes notebook 04
 sql/            Supabase schemas, ops tables and the demo schema
 docs/diagrams/  the three diagrams; edit build.py and run it to redraw them
 tests/          pytest checks

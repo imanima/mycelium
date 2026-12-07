@@ -1,4 +1,5 @@
 """Run with:  python -m pytest -q"""
+import json
 import sys
 import pathlib
 
@@ -76,3 +77,25 @@ def test_company_ontology_is_sourced_and_competitors_excluded():
     proposed = [r["candidate"] for r in ranked if r["score"] is not None]
     assert "Collibra" not in proposed and "Salesforce" not in proposed
     assert ranked[0]["score"] == max(r["score"] for r in ranked if r["score"] is not None)
+
+
+def test_every_company_model_is_sourced_and_free_of_personal_data():
+    from mycelium import company
+    models = company.load_all()
+    assert len(models) >= 10
+    for name, c in models.items():
+        assert c.get("kind"), name
+        assert company.unsourced(c) == [], name
+        assert guard.scan_pii(json.dumps(c)) == [], name
+
+
+def test_rarity_weighting_and_competitors():
+    from mycelium import company
+    cs = {k: v for k, v in company.load_all().items() if v["kind"] != "AI enablement services"}
+    w = company.rarity(cs)
+    assert w["governance and compliance"] == 0          # every company names it: says nothing about a pair
+    assert w["conflicting metric definitions"] > w["context scattered across tools"]
+    rows = company.pairs_for("Neo4j", cs)
+    competitors = {r["b"] for r in rows if r["verdict"] == "competitor"}
+    assert competitors == {"Graphwise", "Stardog", "TigerGraph"}
+    assert rows[0]["b"] == "Zep" and rows[0]["linked"]  # Zep names Neo4j on its own pages
