@@ -1,4 +1,7 @@
-# Market map: architecture
+# Part 1. Market map: architecture
+
+This is the first of three design documents. Part 2 is [the market knowledge graph](market-knowledge-graph.md);
+part 3 is [a company's own graph](internal-knowledge-graph.md). Both build on the rules, ontology and store defined here.
 
 This document defines the system: what it is for, the agents that build it, where the result is stored,
 how other agents read it, how it is tested, and how it improves. Section 10 says what is built today.
@@ -23,13 +26,13 @@ market and a worked example of how to build one.
 
 **Scope now:** public information only, five companies, one local SQLite file.
 
-**Where it is heading:** one knowledge graph of every company and product in the market, with overlaps
-between them. This five-company map is its first slice. Designed in
-[market-knowledge-graph.md](market-knowledge-graph.md), not built.
+**Part 2, designed and not built:** one knowledge graph of every company and product in the market, with
+overlaps between them. This five-company map is its first slice. See
+[market-knowledge-graph.md](market-knowledge-graph.md).
 
-**Also next:** the internal side, where a company scans its own tables and context to build a knowledge graph of
-its products and offerings, joined to this map by shared terms. It is designed in
-[internal-knowledge-graph.md](internal-knowledge-graph.md) and not built.
+**Part 3, designed and not built:** a company scans its own tables and context to build a knowledge graph
+of its products and offerings, joined to the market graph by shared terms. See
+[internal-knowledge-graph.md](internal-knowledge-graph.md).
 
 ## 2. The system at a glance
 
@@ -302,8 +305,8 @@ hold over three runs and a person approves it.
 | 4 | Mapper and Profiler, with their evals | Not started |
 | 5 | Skeptic, the review step, the Linker and the five read questions | Not started |
 | 6 | Improver, with one full improvement cycle shown | Not started |
-| A–E | The market knowledge graph: Linker, Resolver, overlaps, growth | Designed in [market-knowledge-graph.md](market-knowledge-graph.md), not started |
-| 7–10 | The internal side: Scanner, Describer, Builder, Reconciler | Designed in [internal-knowledge-graph.md](internal-knowledge-graph.md), not started |
+| 7–11 | Part 2, the market knowledge graph: unprofiled companies as nodes, Resolver, overlaps, growth | Designed in [market-knowledge-graph.md](market-knowledge-graph.md) |
+| 12–15 | Part 3, a company's own graph: Scanner, Describer, Builder, Reconciler | Designed in [internal-knowledge-graph.md](internal-knowledge-graph.md) |
 
 Known limits today:
 

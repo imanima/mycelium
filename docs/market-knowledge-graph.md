@@ -1,4 +1,4 @@
-# The market knowledge graph
+# Part 2. The market knowledge graph
 
 **Status: design only.** This is where the project is heading: one graph of every company and product in
 the market, in which overlaps can be seen and asked about. The five-company market map
@@ -61,13 +61,12 @@ These are suggestions for a person to judge, not verdicts. Two rules keep them h
 - **Named links beat shared wording.** A page that names a partner is stronger evidence than two pages
   that happen to use similar marketing language.
 
-New read questions, added to the existing ones:
+New read questions, added to the five in part 1 (`who_serves(need)` there already lists every company that meets a need):
 
 | Question | Returns |
 |---|---|
 | `overlap(a, b)` | What two companies share, by kind, with the evidence from each side |
 | `neighbours(company)` | The companies closest to it, split into likely competitors and likely partners, with reasons |
-| `providers(need)` | Every company that meets a need, and how many there are |
 | `white_space()` | Needs and segments with few providers |
 | `hubs()` | Companies and tools that many others partner or integrate with |
 
@@ -122,15 +121,15 @@ Snowflake and AWS by four each.
 
 ## 7. Build order
 
-After the market map's own steps. Step A can start as soon as profiles exist.
+These follow steps 1 to 6 of the market map. Step 7 needs no model and can start as soon as profiles exist.
 
 | # | Step |
 |---|---|
-| A | Linker and stubs: named links across the five, with shared partners, integrations and customers visible |
-| B | Resolver, with the resolution eval |
-| C | Overlap on shared terms (needs the Mapper), with the rarity weight and the common-claim control |
-| D | The new read questions and a graph view |
-| E | The growth loop: candidate queue, a person picks, the next ring of companies is profiled |
+| 7 | Stubs: companies that are named but not profiled become nodes, so shared partners, integrations and customers across the five are visible. (The Linker itself is step 5 of part 1.) |
+| 8 | Resolver, with the resolution eval |
+| 9 | Overlap on shared terms (needs the Mapper), with the rarity weight and the common-claim control |
+| 10 | The new read questions and a graph view |
+| 11 | The growth loop: candidate queue, a person picks, the next ring of companies is profiled |
 
 ## 8. Open questions
 

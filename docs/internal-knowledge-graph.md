@@ -1,7 +1,8 @@
-# The internal side: a company's own knowledge graph
+# Part 3. A company's own knowledge graph
 
-**Status: design only. Nothing here is built.** It comes after the public market map
-([market-map-architecture.md](market-map-architecture.md)) and reuses its rules, its ontology and its store.
+**Status: design only. Nothing here is built.** It comes after the market map
+([part 1](market-map-architecture.md)) and the market knowledge graph ([part 2](market-knowledge-graph.md)),
+and reuses their rules, ontology and store.
 
 ## 1. What this adds
 
@@ -95,14 +96,15 @@ flowchart LR
 A link such as "Segment buys Product" carries its evidence: the query, the count behind it and the date.
 The dotted lines are the join to the market map, through shared terms.
 
-New read questions, added to the five on the public side:
+New read questions, added to those of parts 1 and 2:
 
 | Question | Returns |
 |---|---|
 | `offering(product)` | Plans, prices, capabilities and the segments that buy it, each with its query |
 | `gaps(company)` | Needs our customers have that we do not meet, and who on the map does |
-| `overlap(company, other)` | Shared segments and needs between us and another company, by tier |
 | `mismatch(company)` | Where the public profile and the internal data disagree |
+
+Part 2's `overlap(a, b)` also uses internal facts when the asking agent's tier allows it.
 
 ## 5. Evals
 
@@ -123,15 +125,15 @@ table, two columns named `rev` that mean different things, a renamed product, an
 
 ## 6. Build order
 
-These follow step 6 of the market map. Steps 7 and 8 need only the store, so they can start earlier; step 9
-needs the Mapper and shared terms from the public side.
+These follow part 2 in the roadmap. Steps 12 and 13 need only the store, so they can start earlier; step 14
+needs the Mapper and shared terms from part 1.
 
 | # | Step |
 |---|---|
-| 7 | Scanner and Checker, on the synthetic company. Check: the scan is complete and no masked value leaks. |
-| 8 | Describer, with the table-meaning, trap and personal-data evals. |
-| 9 | Builder and the Mapper on internal wording, with the graph evals. |
-| 10 | Reconciler, tiers on every fact, and the four new read questions. |
+| 12 | Scanner and Checker, on the synthetic company. Check: the scan is complete and no masked value leaks. |
+| 13 | Describer, with the table-meaning, trap and personal-data evals. |
+| 14 | Builder and the Mapper on internal wording, with the graph evals. |
+| 15 | Reconciler, tiers on every fact, and the four new read questions. |
 
 ## 7. Open questions
 
