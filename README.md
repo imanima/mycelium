@@ -6,9 +6,11 @@ Mycelium is the underground network that lets trees share with each other. This 
 same thing for companies: one ontology of companies, products, customers and needs, served to agents
 with the right context and the right guardrails, so they can find the partners that bring each other customers.
 
-**Status:** early. The first version is three notebooks over a synthetic company, showing that the
-same agent answers correctly and safely only when it has the context layer. Everything here is synthetic:
-no real people, companies or customer data.
+**Status:** early. Three rings of context around one company: **the company** (what it sells, to whom,
+which needs it meets, who it works with), **its data** (what its tables mean) and **its market** (who else
+serves the same customers). Notebooks 01–03 test the data ring on a synthetic company: the same agent answers
+correctly and safely only with context. Notebook 04 builds the company ring for a real company, Atlan, from
+its public pages only, and joins it to the market. No private or personal data is used anywhere.
 
 ## The architecture
 
@@ -31,7 +33,7 @@ Every agent run passes the same six checkpoints.
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q          # 8 checks: traps, guardrails, audit log, budgets, loader
+python -m pytest -q          # 9 checks: traps, guardrails, audit log, budgets, loader, company ontology
 jupyter lab notebooks/
 ```
 
@@ -40,6 +42,7 @@ jupyter lab notebooks/
 | [01 · The synthetic company](notebooks/01_synthetic_company.ipynb) | Fernleaf Software and its four traps: two meanings of customer, two `rev` columns, a renamed product, personal data in free text |
 | [02 · With and without context](notebooks/02_with_and_without_context.ipynb) | Five questions, run with the schema only and with the context layer: 0 of 5 correct vs 5 of 5, and 20 emails leaked vs none. An optional live run lets Claude write its own SQL (`ANTHROPIC_API_KEY`) |
 | [03 · Guardrails and observability](notebooks/03_guardrails_and_observability.ipynb) | Product scope, the PII policy, read-only access, budgets, the insert-only audit log, and a three-runs-in-a-row eval |
+| [04 · A company as an ontology](notebooks/04_company_as_ontology.ipynb) | Context for the company, not just its tables: Atlan's ontology from its public pages (every fact sourced, marked proposed), joined to the market map to answer "which partner would bring Atlan new customers?", with code scoring and Skeptic checks |
 
 ## What is in the repo
 
@@ -50,7 +53,10 @@ mycelium/
   guard.py      scope, guarded SQL, PII scan, budgets, insert-only audit log
   agents.py     the five showcase questions; scripted and live Analyst; code grading
   load.py       writes the synthetic company as SQL for the demo schema
-notebooks/      the three demo notebooks, with outputs
+  db.py         Supabase when DATABASE_URL is set, a local copy otherwise
+  company.py    a company as an ontology; the partner Matcher and Skeptic
+data/           Atlan's company model (public, sourced) and the market candidates
+notebooks/      the four demo notebooks, with outputs
 sql/            Supabase schemas, ops tables and the demo schema
 docs/diagrams/  the three diagrams; edit build.py and run it to redraw them
 tests/          pytest checks
@@ -66,4 +72,4 @@ tests/          pytest checks
 2. Move the guardrails into Supabase: ask functions, row-level security, `ops.audit_log`.
 3. Catalog the `demo` schema in Atlan and swap `context.lookup()` for Atlan's MCP server.
 4. Run the 20-question eval with and without Atlan and publish the scorecard.
-5. Partner Matching: Profiler, Extractor and Mapper for the first company, then the Matcher.
+5. Company ontology, reviewed by its owner; add the private ring; rerun the partner match.

@@ -66,3 +66,13 @@ def test_load_writes_every_row_once():
     blocks = buf.getvalue().split("copy demo.")[1:]
     rows = {b.split(" ", 1)[0]: b.split("\n\\.\n")[0].count("\n") for b in blocks}
     assert rows == synth.counts(synth.build())
+
+
+def test_company_ontology_is_sourced_and_competitors_excluded():
+    from mycelium import company
+    atlan, market = company.load_company("atlan"), company.load_market()
+    assert company.unsourced(atlan) == []
+    ranked = company.match(atlan, market)
+    proposed = [r["candidate"] for r in ranked if r["score"] is not None]
+    assert "Collibra" not in proposed and "Salesforce" not in proposed
+    assert ranked[0]["score"] == max(r["score"] for r in ranked if r["score"] is not None)
