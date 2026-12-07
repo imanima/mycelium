@@ -1,7 +1,3 @@
-pandas>=2.0
-matplotlib>=3.7
-jupyter>=1.0
+anthropic>=0.100   # the agents
+matplotlib>=3.7    # the graph picture
 pytest>=7.0
-networkx>=3.0
-anthropic>=0.100   # the market-map agents, and the live run in notebook 02
-psycopg[binary]>=3.1   # only when DATABASE_URL points at Supabase

@@ -9,13 +9,16 @@
 """
 from __future__ import annotations
 
-from .. import guard
+import re
+
 from . import store
 from .fetch import norm
 
 MAX_QUOTE_WORDS = 25
 LISTED = {"Customer", "Partner", "Integration", "Segment", "Buyer"}
 FIELDS = ("class", "name", "detail", "quote")
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
+PHONE = re.compile(r"(?:\+?\d{1,3}[-\s.])?\(?\d{3}\)?[-\s.]\d{3}[-\s.]\d{4}")
 
 
 def check(fact: dict, snapshot_body: str | None) -> str:
@@ -35,7 +38,8 @@ def check(fact: dict, snapshot_body: str | None) -> str:
         return "no saved page for this fact"
     if quote.rstrip(".,;:!") not in snapshot_body:
         return "quote is not on the saved page"
-    if guard.scan_pii(" ".join(str(fact.get(k) or "") for k in FIELDS)):
+    text = " ".join(str(fact.get(k) or "") for k in FIELDS)
+    if EMAIL.search(text) or PHONE.search(text):
         return "contains an email address or phone number"
     return ""
 
