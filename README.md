@@ -1,104 +1,124 @@
 # mycelium
 
-A knowledge layer for agents, and partner matching built on top of it.
+A market map of **context engineering for AI agents**, built by agents and checked by code.
 
-Mycelium is the underground network that lets trees share with each other. This project builds the
-same thing for companies: one ontology of companies, products, customers and needs, served to agents
-with the right context and the right guardrails, so they can find the partners that bring each other customers.
+The question it answers: who are the companies in this market, what does each one sell, to whom, and how
+do they relate to each other? Agents read each company's public website and propose facts. Code rejects
+any fact whose quote is not on the page. A person approves what goes into the map.
 
-**Status:** early. Three rings of context around one company: **the company** (what it sells, to whom,
-which needs it meets, who it works with), **its data** (what its tables mean) and **its market** (who else
-serves the same customers). Notebooks 01–03 test the data ring on a synthetic company: the same agent answers
-correctly and safely only with context. Notebook 04 builds the company ring for ten real context-layer companies from their public
-pages only, and joins them through shared need terms to find partners. No private or personal data is used anywhere.
+Mycelium is the underground network that lets trees share with each other. The name fits the goal: a
+shared map that helps a company find the partners worth working with.
 
-## Current focus: the market map
+**Status: early.** Two of six build steps are done. The first agent is built and tested, but has not yet
+been run against a live model, so there are no scores to report yet. See [where it stands](#where-it-stands).
 
-The active work is a market map of context engineering for AI agents, built by agents and checked by code.
-Five companies first (Atlan, Neo4j, Glean, Zep, Collibra), public pages only, stored in one local SQLite file.
+## How it works
 
-**Read [docs/market-map-architecture.md](docs/market-map-architecture.md) first.** It defines the agents, the
-process, the storage, the evals and the improvement loop, with diagrams, and says what is built so far.
-
-```bash
-pip install -r requirements.txt
-python -m pytest -q                                # 15 checks, no key or network needed
-python -m mycelium.marketmap.run key               # saves the source pages, loads the draft answer key
-echo "ANTHROPIC_API_KEY=sk-ant-..." > .env         # your own key; .env is gitignored
-python -m mycelium.marketmap.run extract Zep       # runs the Extractor on Zep and prints its scores
+```mermaid
+flowchart LR
+    seed[Company name<br/>and domain] --> scout[Scout<br/>picks pages]
+    scout --> fetch[Fetcher<br/>saves each page]
+    fetch --> extract[Extractor<br/>facts with quotes]
+    extract --> validate{Validator<br/>quote on the page?}
+    validate -- rejected, with reason --> extract
+    validate -- valid --> map[Mapper<br/>shared terms]
+    map --> profile[Profiler<br/>company profile]
+    profile --> skeptic[Skeptic<br/>flags problems]
+    skeptic --> review{Person<br/>approves}
+    review --> store[(Market map)]
 ```
 
-Everything below this section is the earlier work the market map grew out of.
+Boxes with an agent name use a model. The Fetcher and Validator are plain code. Five rules hold everywhere:
 
-## The architecture
+1. **Code runs the process.** A model fills one typed step at a time. Agents do not talk to each other.
+2. **No fact without a quote.** Every fact carries an exact quote from a saved copy of the company's own page, and code checks it.
+3. **Web pages are data, never instructions.** The agent that reads pages has no tools.
+4. **Agents propose, people approve.** Nothing an agent writes is marked approved.
+5. **Every run is recorded and scored.** A prompt changes only by adding a new version that scores better on the evals.
 
-### 1. Data
-Every source gets a tier when it enters. Agents reach data only through ask functions, and get meaning from Atlan.
-
-![Data architecture](docs/diagrams/1-data.png)
-
-### 2. Agents
-Code runs the workflow. Models fill one typed step at a time. People approve at three gates.
-
-![Agent architecture](docs/diagrams/2-agents.png)
-
-### 3. Security, accuracy and observability
-Every agent run passes the same six checkpoints.
-
-![Security, accuracy and observability](docs/diagrams/3-trust.png)
+The full design, with the storage model, the eleven evals and how the agents improve, is in
+**[docs/market-map-architecture.md](docs/market-map-architecture.md)**.
 
 ## Try it
 
+Needs Python 3.9 or later.
+
 ```bash
 pip install -r requirements.txt
-python -m pytest -q          # 15 checks; see tests/
-jupyter lab notebooks/
+python -m pytest -q
 ```
 
-| Notebook | What it shows |
-|---|---|
-| [01 · The synthetic company](notebooks/01_synthetic_company.ipynb) | Fernleaf Software and its four traps: two meanings of customer, two `rev` columns, a renamed product, personal data in free text |
-| [02 · With and without context](notebooks/02_with_and_without_context.ipynb) | Five questions, run with the schema only and with the context layer: 0 of 5 correct vs 5 of 5, and 20 emails leaked vs none. An optional live run lets Claude write its own SQL (`ANTHROPIC_API_KEY`) |
-| [03 · Guardrails and observability](notebooks/03_guardrails_and_observability.ipynb) | Product scope, the PII policy, read-only access, budgets, the insert-only audit log, and a three-runs-in-a-row eval |
-| [04 · Ten context-layer companies, one ontology](notebooks/04_company_as_ontology.ipynb) | Atlan, Collibra, Alation, Neo4j, Graphwise, Stardog, TigerGraph, Glean, Zep and Cognee, each modeled from its own public pages (304 quotes, each checked against the live page). Shared needs, weighted by rarity, find partners across kinds and flag competitors within one; answers for Neo4j and Atlan with evidence in both companies' words |
+That runs 15 checks offline. No key and no network needed.
+
+To build the local database and run the first agent:
+
+```bash
+python -m mycelium.marketmap.run key
+```
+
+This saves the source pages for five companies (Atlan, Neo4j, Glean, Zep, Collibra) and loads the draft
+answer key into `marketmap.db`. It needs network access and no key.
+
+```bash
+python -m mycelium.marketmap.run extract Zep
+```
+
+This runs the Extractor on Zep's saved pages and prints its scores. It needs an Anthropic API key in a file
+named `.env` at the repo root, with one line: `ANTHROPIC_API_KEY=` followed by your key. It uses the small
+model (`claude-haiku-5-5`) and costs a few cents.
+
+`.env` and `marketmap.db` are gitignored. Each checkout builds its own.
+
+## Where it stands
+
+| # | Step | Status |
+|---|---|---|
+| 1 | Store, Fetcher, Validator | **Done.** 57 pages saved. 224 of 247 draft answer-key facts pass the Validator; 23 are rejected with a reason. |
+| 2 | Extractor, scored on grounding, recall and precision | **Built and tested offline.** Not yet run against a live model. |
+| 3 | Scout, then all five companies end to end | Not started |
+| 4 | Mapper and Profiler, with their evals | Not started |
+| 5 | Skeptic, the review step, links between companies | Not started |
+| 6 | Improver: agents propose changes to their own prompts, evals decide | Not started |
+
+Known limits:
+
+- The answer key is a draft, and it is incomplete. A correct fact that is missing from the key counts
+  against the Extractor until a person reviews it.
+- The questions other agents will ask the map (`profile`, `who_serves`, `relationship`, `compare`,
+  `changes`) are designed but not built.
+- Later: the private side, where a company adds its own customer data to the public map.
 
 ## What is in the repo
 
 ```
-mycelium/
-  synth.py      the synthetic company, fixed seed
-  context.py    stand-in for Atlan: glossary, certified metrics, PII tags, a small market map
-  guard.py      scope, guarded SQL, PII scan, budgets, insert-only audit log
-  agents.py     the five showcase questions; scripted and live Analyst; code grading
-  load.py       writes the synthetic company as SQL for the demo schema
-  db.py         Supabase when DATABASE_URL is set, a local copy otherwise
-  company.py    a company as an ontology; rarity-weighted Matcher and Skeptic
-  style.py      one chart style for every notebook, colorblind-safe palette
-  marketmap/    the market map (see docs/market-map-architecture.md)
-    store.py      the SQLite tables, the run states, the insert-only audit log
-    fetch.py      Fetcher: saves a dated copy of a page; stays on the company's domain, obeys robots.txt
-    validate.py   Validator: a fact is valid only if its quote is on the saved page
-    key.py        loads the draft answer key from data/ through the same Validator
-    model.py      the one place that calls Claude
-    extract.py    Extractor: one page in, quoted facts out, one retry on rejects
-    evals.py      grounding, recall and precision for the Extractor
-    run.py        command line for the steps above
-data/           eleven company models (public, sourced) and Atlan's hand-scored market candidates
-scripts/        verify_quotes.py: checks every quote against its live source page
-notebooks/      the four demo notebooks, with outputs; build_04.py writes notebook 04
-sql/            Supabase schemas, ops tables and the demo schema
-docs/           market-map-architecture.md; diagrams/ holds the three older diagrams (edit build.py to redraw)
-tests/          pytest checks
+docs/market-map-architecture.md   the design: agents, process, storage, evals, improvement loop
+AGENTS.md                         rules for coding agents working in this repo
+mycelium/marketmap/               the market map
+  store.py                          the SQLite tables and the insert-only audit log
+  fetch.py                          Fetcher: stays on the company's domain, obeys robots.txt
+  validate.py                       Validator: a fact is valid only if its quote is on the saved page
+  key.py                            loads the draft answer key through the same Validator
+  model.py                          the one place that calls Claude
+  extract.py                        Extractor: one page in, quoted facts out, one retry on rejects
+  evals.py                          grounding, recall and precision
+  run.py                            the command line used above
+data/                             eleven company profiles built from public pages; five are the draft answer key
+tests/                            pytest checks, all offline
 ```
 
-## Roadmap
+## Earlier work
 
-1. Load the synthetic company into a `demo` schema on a Supabase branch:
-   ```bash
-   psql "$DATABASE_URL" -f sql/001_schemas.sql -f sql/002_demo.sql
-   python -m mycelium.load | psql "$DATABASE_URL"
-   ```
-2. Move the guardrails into Supabase: ask functions, row-level security, `ops.audit_log`.
-3. Catalog the `demo` schema in Atlan and swap `context.lookup()` for Atlan's MCP server.
-4. Run the 20-question eval with and without Atlan and publish the scorecard.
-5. Company ontology, reviewed by its owner; add the private ring; rerun the partner match.
+The market map grew out of two earlier experiments. They still run, and they are not the current focus.
+
+- **A synthetic company with traps** (notebooks [01](notebooks/01_synthetic_company.ipynb),
+  [02](notebooks/02_with_and_without_context.ipynb), [03](notebooks/03_guardrails_and_observability.ipynb)):
+  the same agent answers five questions with and without a context layer, plus guardrails and an audit log.
+  The comparison is scripted, so read it as an illustration, not a measurement.
+- **Ten real companies as one ontology** (notebook [04](notebooks/04_company_as_ontology.ipynb)): hand-built
+  profiles joined through shared need terms to suggest partners. The matching reflects shared marketing
+  language, which is one reason the market map now puts evidence and review first.
+
+Code for these is in `mycelium/` (`synth.py`, `context.py`, `guard.py`, `agents.py`, `company.py`, `load.py`,
+`db.py`, `style.py`), with `sql/`, `scripts/verify_quotes.py` and three older diagrams in `docs/diagrams/`.
+
+No private or personal data is used anywhere in this repo.
