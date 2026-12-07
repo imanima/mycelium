@@ -54,7 +54,12 @@ The Fetcher and Validator are plain code; the others use a model. Five rules hol
 The full design is in **[docs/market-map-architecture.md](docs/market-map-architecture.md)**: the agents,
 the ontology, the storage model, the eleven evals and the improvement loop.
 
-**What comes after the public map.** The map knows what companies say on their websites. The next part,
+**Where this is heading.** One knowledge graph of every company and product in the market, in which
+overlaps can be seen: who serves the same need, who shares customers and partners, who fits together. The
+five-company map is its first slice, and the graph grows along its own links, because every profile names
+other companies. Designed in **[docs/market-knowledge-graph.md](docs/market-knowledge-graph.md)**.
+
+**The company's own side.** The map knows what companies say on their websites. The next part,
 designed in **[docs/internal-knowledge-graph.md](docs/internal-knowledge-graph.md)**, lets one company scan
 its own tables and context to build a knowledge graph of what it actually sells and to whom. The same rules
 apply, with one change: instead of a quote from a page, every fact carries a query that code can re-run.
@@ -100,6 +105,7 @@ model (`claude-haiku-5-5`) and costs a few cents.
 | 4 | Mapper and Profiler, with their evals | Not started |
 | 5 | Skeptic, the review step, links between companies, the five read questions | Not started |
 | 6 | Improver: agents propose changes to their own prompts, evals decide | Not started |
+| A–E | The market knowledge graph: links across companies, name resolution, overlaps, growth to more companies | Designed, not started |
 | 7–10 | The internal side: scan a company's own tables and context, build a knowledge graph of its products and offerings, join it to the map | Designed, not started |
 
 Known limits:
@@ -114,6 +120,7 @@ Known limits:
 
 ```
 docs/market-map-architecture.md   the design: agents, process, storage, evals, improvement loop
+docs/market-knowledge-graph.md    the design of the full market graph and overlaps (not built)
 docs/internal-knowledge-graph.md  the design of the internal side (not built)
 AGENTS.md                         rules for coding agents working in this repo
 mycelium/marketmap/               the market map
