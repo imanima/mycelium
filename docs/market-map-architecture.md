@@ -23,7 +23,11 @@ market and a worked example of how to build one.
 
 **Scope now:** public information only, five companies, one local SQLite file.
 
-**Next:** the internal side, where a company scans its own tables and context to build a knowledge graph of
+**Where it is heading:** one knowledge graph of every company and product in the market, with overlaps
+between them. This five-company map is its first slice. Designed in
+[market-knowledge-graph.md](market-knowledge-graph.md), not built.
+
+**Also next:** the internal side, where a company scans its own tables and context to build a knowledge graph of
 its products and offerings, joined to this map by shared terms. It is designed in
 [internal-knowledge-graph.md](internal-knowledge-graph.md) and not built.
 
@@ -298,6 +302,7 @@ hold over three runs and a person approves it.
 | 4 | Mapper and Profiler, with their evals | Not started |
 | 5 | Skeptic, the review step, the Linker and the five read questions | Not started |
 | 6 | Improver, with one full improvement cycle shown | Not started |
+| A–E | The market knowledge graph: Linker, Resolver, overlaps, growth | Designed in [market-knowledge-graph.md](market-knowledge-graph.md), not started |
 | 7–10 | The internal side: Scanner, Describer, Builder, Reconciler | Designed in [internal-knowledge-graph.md](internal-knowledge-graph.md), not started |
 
 Known limits today:

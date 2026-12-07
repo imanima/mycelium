@@ -2,8 +2,8 @@
 
 Read `docs/market-map-architecture.md` before changing anything. It is the design; section 10 says what is
 built and what is next. Build the next unbuilt step in that table, and nothing beyond it, unless asked.
-`docs/internal-knowledge-graph.md` is the design for the internal side; it is not built, and its open
-questions need the owner's answer before any of it is.
+`docs/market-knowledge-graph.md` (the full market graph and overlaps) and `docs/internal-knowledge-graph.md`
+(a company's own data) are designs. Neither is built, and their open questions need the owner's answer first.
 
 ## What this is
 
